@@ -1,0 +1,14 @@
+.bootstrap/
+.esp-idf/
+.idf-tools/
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+.DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+docs/_build/
