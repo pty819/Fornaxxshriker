@@ -1,3 +1,4 @@
 Sphinx==9.1.0
 furo==2025.12.19
 jieba==0.42.1
+latex2mathml==3.81.1
