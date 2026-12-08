@@ -13,7 +13,9 @@ Fornaxxshriker 是面向正点原子 DNESP32P4M V1.0 的 USB 数字音频前端�
 
 已验证固件烧录与启动、桌面应用构建、DSP 数值和 profile 保存恢复逻辑。原生 USB 的 UAC2 + CDC 联机、实机断电恢复、I²S 波形和功放实板仍待验证。详见[验证状态](docs/validation.rst)。
 
-## 本地生成文档
+## 阅读和构建文档
+
+[在线文档](https://pty819.github.io/Fornaxxshriker/) 由 GitHub Actions 构建并发布。
 
 ```sh
 python3 -m venv .venv

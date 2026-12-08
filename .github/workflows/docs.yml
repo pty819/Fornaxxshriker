@@ -1,0 +1,83 @@
+name: Sphinx documentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: docs/requirements.txt
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22'
+      - name: Render architecture diagram
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: |
+          export PUPPETEER_EXECUTABLE_PATH="$(command -v google-chrome)"
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends fonts-noto-cjk
+          printf '%s\n' '{"args":["--no-sandbox","--disable-setuid-sandbox"]}' > "$RUNNER_TEMP/puppeteer.json"
+          npx --yes --package @mermaid-js/mermaid-cli@11.12.0 mmdc \
+            -p "$RUNNER_TEMP/puppeteer.json" \
+            -i docs/diagrams/audio-flow.mmd -o docs/_static/audio-flow.svg -b transparent
+      - name: Build Sphinx HTML
+        run: |
+          python -m pip install -r docs/requirements.txt
+          sphinx-build -W -n -b html docs docs/_build/html
+          test -s docs/_build/html/index.html
+          test -s docs/_build/html/_images/audio-flow.svg
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          index = Path("docs/_build/html/searchindex.js").read_text().strip()
+          terms = json.loads(index.removeprefix("Search.setIndex(").removesuffix(")"))["terms"]
+          assert "滤波器" in terms
+          PY
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: docs/_build/html
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
