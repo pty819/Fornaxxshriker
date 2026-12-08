@@ -30,20 +30,26 @@
   <section class="panel plot-panel" aria-labelledby="plot-title">
     <header class="section-head">
       <div><h2 id="plot-title">频率响应</h2><span class="dim" id="headroom"></span></div>
-      <div class="plot-options"><span class="legend left">左</span><span class="legend right">右</span>
+      <div class="plot-options">
+        <select id="plot-mode" aria-label="响应图类型"><option value="magnitude">幅度</option><option value="phase">相位</option><option value="poles">单位圆 · 极零图</option><option value="delay">群延时</option><option value="impulse">冲激响应</option></select>
+        <span class="legend left">左</span><span class="legend right">右</span>
       <label>预览采样率 <select id="rate" aria-label="预览采样率">
         <option value="44100">44.1 kHz</option><option value="48000" selected>48 kHz</option>
         <option value="88200">88.2 kHz</option><option value="96000">96 kHz</option>
       </select></label></div>
     </header>
-    <canvas id="plot" aria-label="左右声道由配置计算出的频率响应" role="img"></canvas>
+    <canvas id="plot" aria-label="左右声道频率响应，可在幅度图上编辑滤波器" role="img"></canvas>
+    <div class="plot-hint">
+      <span id="plot-hint">双击建点 · 横拖频率 · 竖拖增益 · 滚轮调 Q</span>
+      <div class="analysis-selection"><span id="picked-band"></span><button id="whole-chain" type="button" hidden>看整条链</button></div>
+    </div>
   </section>
   <section class="panel editor" aria-labelledby="filters-title">
     <header class="section-head">
       <div class="filter-tabs"><h2 id="filters-title">滤波器</h2>
         <button id="left" type="button" class="tab" aria-pressed="true">左声道</button>
         <button id="right" type="button" class="tab" aria-pressed="false">右声道</button>
-      </div>
+      <span id="section-count" class="dim"></span></div>
       <div class="filter-options">
         <label>前置增益 <input id="preamp" type="number" min="-36" max="0" step="0.1" /> dB</label>
         <label class="check"><input id="bypass" type="checkbox" /> 旁路</label>
@@ -52,11 +58,34 @@
       </div>
     </header>
     <div class="scroll">
-      <table><thead><tr><th>启用</th><th>类型</th><th>频率 Hz</th><th>Q</th><th>增益 dB</th><th><span class="sr-only">操作</span></th></tr></thead>
+      <table><thead><tr><th>启用</th><th>类型</th><th>频率 / 设计采样率</th><th>Q / 阶数</th><th>增益 / 节数</th><th><span class="sr-only">操作</span></th></tr></thead>
         <tbody id="bands"></tbody></table>
       <p id="empty" class="empty dim">当前声道没有滤波器。</p>
     </div>
   </section>
+  <section class="panel dynamics-panel" aria-labelledby="dynamics-title">
+    <header class="section-head">
+      <h2 id="dynamics-title">动态与极性</h2>
+      <span class="dim" id="reduction">增益衰减 0.0 dB</span>
+      <div class="polarity-switches">
+        <label class="check"><input id="invert-left" type="checkbox" /> 左极性反转</label>
+        <label class="check"><input id="invert-right" type="checkbox" /> 右极性反转</label>
+      </div>
+    </header>
+    <div class="dynamics-body">
+      <fieldset id="compressor-fields">
+        <legend><label class="check"><input id="compressor-enabled" type="checkbox" /> 立体声联动压缩</label></legend>
+        <div class="compressor-fields">
+          <label>阈值<input id="comp-threshold" type="number" step="0.1" min="-60" max="0" /> dBFS</label>
+          <label>压缩比<input id="comp-ratio" type="number" step="0.1" min="1" max="20" /> : 1</label>
+          <label>启动<input id="comp-attack" type="number" step="0.1" min="0.1" max="100" /> ms</label>
+          <label>释放<input id="comp-release" type="number" step="1" min="10" max="1000" /> ms</label>
+          <label>补偿<input id="comp-makeup" type="number" step="0.1" min="0" max="24" /> dB</label>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
 </main>
 <footer class="footer">
   <div><span id="device-status" class="dim">离线编辑可用</span><div id="notice" aria-live="polite"></div></div>

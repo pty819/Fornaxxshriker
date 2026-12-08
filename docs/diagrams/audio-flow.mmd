@@ -4,11 +4,12 @@ flowchart LR
     uac --> queue["PCM 缓冲区"]
     queue --> playerTask["播放任务<br/>96 帧 / 块"]
     playerTask --> dsp["ESP-DSP<br/>双声道 IIR"]
-    dsp -->|I²S| amp["ACM8816<br/>目标功率级"]
+    dsp --> dynamics["联动压缩<br/>左右极性"]
+    dynamics -->|I²S| amp["ACM8816<br/>目标功率级"]
     control -->|已校验 profile| playerTask
     control <-->|显式保存和开机恢复| nvs["NVS"]
     queue -.->|异步反馈| player
     classDef device fill:#e9f3ee,stroke:#27694e,color:#153f30
     classDef host fill:#eef1f7,stroke:#536788,color:#1d304b
     class app,player host
-    class uac,control,queue,playerTask,dsp,amp,nvs device
+    class uac,control,queue,playerTask,dsp,dynamics,amp,nvs device

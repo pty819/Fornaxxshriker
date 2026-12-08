@@ -26,6 +26,14 @@ pub struct Status {
     active_revision: u32,
     saved_revision: u32,
     sample_rate: u32,
+    #[serde(default)]
+    required_sample_rate: u32,
+    #[serde(default)]
+    iir_design: u32,
+    #[serde(default)]
+    dynamics: bool,
+    #[serde(default)]
+    gain_reduction_db: f64,
     storage_available: bool,
 }
 

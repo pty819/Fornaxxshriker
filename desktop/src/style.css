@@ -56,3 +56,20 @@ td select { width: 100%; }
 .error { color: #ffae9c; }
 #live-state { color: var(--muted); margin-left: 3px; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+.biquad-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.biquad-fields input[type=number] { width: 91px; }
+#section-count, .biquad-fields .dim { font-size: 11px; }
+#plot { cursor: crosshair; touch-action: none; }
+.plot-hint { display: flex; justify-content: space-between; gap: 12px; padding: 0 16px 10px; color: var(--muted); font-size: 11px; }
+#picked-band { color: #f2ad78; }
+tr.picked { background: #2f3326; }
+.dynamics-body { padding: 0 16px 14px; }
+.dynamics-body fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px 12px; }
+.dynamics-body legend { padding: 0 5px; }
+.polarity-switches, .compressor-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.compressor-fields input[type=number] { width: 70px; }
+.compressor-fields input:disabled { opacity: .6; }
+
+.analysis-selection { display: flex; align-items: center; gap: 8px; }
+.analysis-selection button { min-height: 23px; padding: 2px 6px; }

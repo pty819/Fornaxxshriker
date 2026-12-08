@@ -6,10 +6,10 @@ Fornaxxshriker 是面向正点原子 DNESP32P4M V1.0 的 USB 数字音频前端�
 | --- | --- |
 | ESP-IDF 固件 | [main/](main/)、[components/](components/) |
 | Rust + Tauri 调音器 | [desktop/](desktop/) |
-| Sphinx 文档 | [构建与烧录](docs/build.rst)、[调音器使用](docs/usage.rst)、[架构](docs/architecture.rst)、[USB 配置协议](docs/protocol.rst)、[验证状态](docs/validation.rst) |
+| Sphinx 文档 | [构建与烧录](docs/build.rst)、[调音器使用](docs/usage.rst)、[架构](docs/architecture.rst)、[DSP 理论](docs/dsp-theory.rst)、[USB 配置协议](docs/protocol.rst)、[验证状态](docs/validation.rst) |
 | 离线回归 | [tests/run-host.sh](tests/run-host.sh)、[ACM8816 模拟 I²C](components/acm8816/tests/run.py) |
 
-固件描述符支持异步 UAC2，声明双声道 44.1、48、88.2 和 96 kHz，以及 16、24 和 32-bit PCM。配置通过同一 USB 口的 CDC-ACM 接口传输。调音器支持每声道最多 15 段滤波、频响预览、REW 或 JSON 导入和配置保存。
+固件描述符支持异步 UAC2，声明双声道 44.1、48、88.2 和 96 kHz，以及 16、24 和 32-bit PCM。配置通过同一 USB 口的 CDC-ACM 接口传输。调音器支持每声道最多 15 个二阶节、在图上建点和拖点、分频模板、原始系数、极零图和群延时分析，以及立体声联动压缩和独立极性反转。配置支持 REW 或 JSON 导入和板载保存。
 
 已验证固件烧录与启动、桌面应用构建、DSP 数值和 profile 保存恢复逻辑。原生 USB 的 UAC2 + CDC 联机、实机断电恢复、I²S 波形和功放实板仍待验证。详见[验证状态](docs/validation.rst)。
 

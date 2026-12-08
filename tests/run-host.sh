@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory(prefix="fornaxxshriker-tests-") as temporary:
     here = Path(temporary)
     biquad, protocol, cjson = [str(here / name) for name in ("dsp", "protocol", "cJSON.o")]
     subprocess.run(common + flags + [
-        "components/audio_dsp/audio_dsp.c", dsp, "tests/host/dsp.c", "-lm", "-o", biquad,
+        "components/audio_dsp/audio_dsp.c", "components/audio_dsp/iir_design.c", dsp, "tests/host/dsp.c", "-lm", "-o", biquad,
     ], check=True)
     subprocess.run([biquad], check=True)
     subprocess.run(common + ["-Wno-deprecated-declarations", "-c", f"{json_dir}/cJSON.c", "-o", cjson], check=True)

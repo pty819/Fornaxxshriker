@@ -16,7 +16,14 @@ enum { LINE_MAX_BYTES = 8192, PROFILE_VERSION = 1 };
 static const char *TAG = "profile";
 static const char default_profile[] =
     "{\"version\":1,\"name\":\"Flat\",\"bypass\":true,\"preamp_db\":0,\"left\":[],\"right\":[]}";
-static const char *filter_types[] = {"peak", "low_shelf", "high_shelf", "low_pass", "high_pass"};
+static const char *filter_types[] = {
+    "peak", "low_shelf", "high_shelf", "low_pass", "high_pass",
+    "notch", "band_pass", "all_pass",
+    "butterworth_low_pass", "butterworth_high_pass",
+    "linkwitz_riley_low_pass", "linkwitz_riley_high_pass", "raw",
+};
+_Static_assert(sizeof(filter_types) / sizeof(filter_types[0]) == DSP_RAW + 1, "IIR type table");
+static const char profile_key[] = "profile_iir";
 static char current[LINE_MAX_BYTES], line[LINE_MAX_BYTES];
 static uint32_t revision, saved_revision;
 static nvs_handle_t storage;
@@ -25,6 +32,37 @@ static bool storage_available;
 static cJSON *field(const cJSON *object, const char *key)
 {
     return cJSON_GetObjectItemCaseSensitive(object, key);
+}
+
+static bool decode_dynamics(const cJSON *object, dsp_profile_t *profile)
+{
+    const cJSON *polarity = field(object, "polarity");
+    if (polarity && !cJSON_IsNull(polarity)) {
+        const cJSON *left = field(polarity, "left"), *right = field(polarity, "right");
+        if (!cJSON_IsBool(left) || !cJSON_IsBool(right)) {
+            return false;
+        }
+        profile->invert[0] = cJSON_IsTrue(left);
+        profile->invert[1] = cJSON_IsTrue(right);
+    }
+
+    const cJSON *comp = field(object, "compressor");
+    if (!comp || cJSON_IsNull(comp)) {
+        return true;
+    }
+    const cJSON *enabled = field(comp, "enabled"), *threshold = field(comp, "threshold_db");
+    const cJSON *ratio = field(comp, "ratio"), *attack = field(comp, "attack_ms");
+    const cJSON *release = field(comp, "release_ms"), *makeup = field(comp, "makeup_db");
+    if (!cJSON_IsBool(enabled) || !cJSON_IsNumber(threshold) || !cJSON_IsNumber(ratio) ||
+            !cJSON_IsNumber(attack) || !cJSON_IsNumber(release) || !cJSON_IsNumber(makeup)) {
+        return false;
+    }
+    profile->compressor = (dsp_compressor_t){
+        .enabled = cJSON_IsTrue(enabled), .threshold_db = threshold->valuedouble,
+        .ratio = ratio->valuedouble, .attack_ms = attack->valuedouble,
+        .release_ms = release->valuedouble, .makeup_db = makeup->valuedouble,
+    };
+    return true;
 }
 
 static bool decode_profile(const cJSON *object, dsp_profile_t *profile)
@@ -39,6 +77,9 @@ static bool decode_profile(const cJSON *object, dsp_profile_t *profile)
         return false;
     }
     *profile = (dsp_profile_t){.bypass = cJSON_IsTrue(bypass), .preamp_db = preamp->valuedouble};
+    if (!decode_dynamics(object, profile)) {
+        return false;
+    }
     const char *channels[] = {"left", "right"};
     for (size_t ch = 0; ch < DSP_CHANNELS; ch++) {
         const cJSON *array = field(object, channels[ch]);
@@ -49,8 +90,7 @@ static bool decode_profile(const cJSON *object, dsp_profile_t *profile)
         cJSON_ArrayForEach(band, array) {
             const cJSON *type = field(band, "type"), *hz = field(band, "hz"), *q = field(band, "q");
             const cJSON *db = field(band, "db"), *enabled = field(band, "enabled");
-            if (!cJSON_IsString(type) || !cJSON_IsNumber(hz) || !cJSON_IsNumber(q) ||
-                    !cJSON_IsNumber(db) || !cJSON_IsBool(enabled)) {
+            if (!cJSON_IsString(type) || !cJSON_IsBool(enabled)) {
                 return false;
             }
             size_t kind = 0;
@@ -61,10 +101,47 @@ static bool decode_profile(const cJSON *object, dsp_profile_t *profile)
             if (kind == sizeof(filter_types) / sizeof(filter_types[0])) {
                 return false;
             }
-            profile->bands[ch][profile->count[ch]++] = (dsp_band_t){
-                .type = kind, .hz = hz->valuedouble, .q = q->valuedouble, .db = db->valuedouble,
-                .enabled = cJSON_IsTrue(enabled),
-            };
+            dsp_band_t *entry = &profile->bands[ch][profile->count[ch]++];
+            entry->type = kind;
+            entry->enabled = cJSON_IsTrue(enabled);
+            if (kind == DSP_RAW) {
+                const cJSON *rate = field(band, "design_rate");
+                const cJSON *coefficients = field(band, "coefficients");
+                if (!cJSON_IsNumber(rate) || !isfinite(rate->valuedouble) ||
+                        rate->valuedouble < 1 || rate->valuedouble > UINT32_MAX ||
+                        floor(rate->valuedouble) != rate->valuedouble ||
+                        !cJSON_IsArray(coefficients) || cJSON_GetArraySize(coefficients) != 5) {
+                    return false;
+                }
+                entry->design_rate = rate->valuedouble;
+                for (int i = 0; i < 5; i++) {
+                    const cJSON *v = cJSON_GetArrayItem(coefficients, i);
+                    if (!cJSON_IsNumber(v)) {
+                        return false;
+                    }
+                    entry->coefficients[i] = v->valuedouble;
+                }
+                continue;
+            }
+            if (!cJSON_IsNumber(hz)) {
+                return false;
+            }
+            entry->hz = hz->valuedouble;
+            if (kind >= DSP_BUTTERWORTH_LOW_PASS) {
+                const cJSON *order = field(band, "order");
+                if (!cJSON_IsNumber(order) || !isfinite(order->valuedouble) ||
+                        order->valuedouble < 1 || order->valuedouble > 8 ||
+                        floor(order->valuedouble) != order->valuedouble) {
+                    return false;
+                }
+                entry->order = order->valuedouble;
+            } else {
+                if (!cJSON_IsNumber(q) || !cJSON_IsNumber(db)) {
+                    return false;
+                }
+                entry->q = q->valuedouble;
+                entry->db = db->valuedouble;
+            }
         }
     }
     return true;
@@ -80,7 +157,7 @@ static bool stage_profile(const cJSON *object)
     if (!json) {
         return false;
     }
-    const bool ok = strlen(json) < sizeof(current) / 2 && audio_dsp_prepare(&profile, revision + 1);
+    const bool ok = strlen(json) < sizeof(current) - 512 && audio_dsp_prepare(&profile, revision + 1);
     if (ok) {
         strcpy(current, json);
         revision++;
@@ -99,17 +176,25 @@ void profile_usb_restore(void)
     if (!storage_available) {
         ESP_LOGW(TAG, "DSP profile storage unavailable: %s", esp_err_to_name(err));
     }
-    size_t size = sizeof(line);
-    if (storage_available && nvs_get_str(storage, "profile", line, &size) == ESP_OK) {
-        cJSON *saved = cJSON_ParseWithOpts(line, NULL, true);
-        const bool ok = stage_profile(saved);
-        cJSON_Delete(saved);
-        if (ok) {
-            saved_revision = revision;
-            ESP_LOGI(TAG, "Restored saved DSP profile");
-            return;
+    if (storage_available) {
+        size_t size = sizeof(line);
+        err = nvs_get_blob(storage, profile_key, line, &size);
+        if (err == ESP_ERR_NVS_NOT_FOUND) {
+            size = sizeof(line);
+            err = nvs_get_str(storage, "profile", line, &size);
         }
-        ESP_LOGW(TAG, "Saved profile rejected; starting in bypass");
+        if (err == ESP_OK) {
+            cJSON *saved = size > 0 && line[size - 1] == '\0' ?
+                           cJSON_ParseWithOpts(line, NULL, true) : NULL;
+            const bool ok = stage_profile(saved);
+            cJSON_Delete(saved);
+            if (ok) {
+                saved_revision = revision;
+                ESP_LOGI(TAG, "Restored saved DSP profile");
+                return;
+            }
+            ESP_LOGW(TAG, "Saved profile rejected; starting in bypass");
+        }
     }
     cJSON *flat = cJSON_Parse(default_profile);
     const bool ok = stage_profile(flat);
@@ -140,7 +225,7 @@ static const char *run_command(const cJSON *request)
             return "profile storage unavailable";
         }
         if (saved_revision != revision) {
-            if (nvs_set_str(storage, "profile", current) != ESP_OK || nvs_commit(storage) != ESP_OK) {
+            if (nvs_set_blob(storage, profile_key, current, strlen(current) + 1) != ESP_OK || nvs_commit(storage) != ESP_OK) {
                 return "flash save failed";
             }
             saved_revision = revision;
@@ -189,6 +274,10 @@ static void respond(void)
         cJSON_AddNumberToObject(reply, "active_revision", audio_dsp_active_revision());
         cJSON_AddNumberToObject(reply, "saved_revision", saved_revision);
         cJSON_AddNumberToObject(reply, "sample_rate", audio_dsp_sample_rate());
+        cJSON_AddNumberToObject(reply, "required_sample_rate", audio_dsp_required_rate());
+        cJSON_AddNumberToObject(reply, "iir_design", 2);
+        cJSON_AddBoolToObject(reply, "dynamics", true);
+        cJSON_AddNumberToObject(reply, "gain_reduction_db", audio_dsp_gain_reduction_centidb() / 100.0);
         cJSON_AddBoolToObject(reply, "storage_available", storage_available);
         cJSON_AddRawToObject(reply, "profile", current);
     }

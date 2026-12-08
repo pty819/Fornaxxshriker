@@ -7,17 +7,25 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 
-static const uint32_t rates[DSP_RATES] = {44100, 48000, 88200, 96000};
 typedef struct {
-    uint32_t revision;
+    bool enabled;
+    float threshold, exponent, makeup;
+    float attack[DSP_RATES], release[DSP_RATES];
+} compressor_t;
+
+typedef struct {
+    uint32_t revision, required_rate;
     bool bypass;
     float gain;
+    compressor_t compressor;
+    bool invert[DSP_CHANNELS];
     size_t count[DSP_CHANNELS];
-    float coef[DSP_RATES][DSP_CHANNELS][DSP_BANDS][5];
+    float coef[DSP_RATES][DSP_CHANNELS][DSP_MAX_SECTIONS][5];
 } bank_t;
 typedef struct {
     bank_t bank;
-    float state[DSP_CHANNELS][DSP_BANDS][2];
+    float state[DSP_CHANNELS][DSP_MAX_SECTIONS][2];
+    float compression_gain;
 } chain_t;
 
 static QueueHandle_t pending;
@@ -27,61 +35,43 @@ static size_t rate_index = 1, fade_left;
 static float original[DSP_BLOCK_FRAMES];
 // The P4 biquad kernel preloads the next input at the end of each iteration.
 static float work_a[DSP_BLOCK_FRAMES + 1], work_b[DSP_BLOCK_FRAMES + 1];
-static float current_samples[DSP_BLOCK_FRAMES], old_samples[DSP_BLOCK_FRAMES];
-static atomic_uint active_revision, sample_rate = 48000;
+static float current_samples[DSP_CHANNELS][DSP_BLOCK_FRAMES];
+static float old_samples[DSP_CHANNELS][DSP_BLOCK_FRAMES];
+static atomic_uint active_revision, required_rate, sample_rate = 48000;
+static atomic_int gain_reduction_centidb;
 
-static bool make_biquad(const dsp_band_t *band, uint32_t rate, float coef[5])
-{
-    if (!isfinite(band->hz) || band->hz < 10 || band->hz > 20000 ||
-            !isfinite(band->q) || band->q < 0.1 || band->q > 20 ||
-            !isfinite(band->db) || band->db < -24 || band->db > 12) {
-        return false;
-    }
-    const double omega = 2 * 3.14159265358979323846 * band->hz / rate;
-    const double c = cos(omega);
-    const double alpha = sin(omega) / (2 * band->q);
-    const double A = pow(10, band->db / 40);
-    double b0, b1, b2, a0, a1, a2;
-    switch (band->type) {
-    case DSP_PEAK:
-        b0 = 1 + alpha * A; b1 = -2 * c; b2 = 1 - alpha * A;
-        a0 = 1 + alpha / A; a1 = b1; a2 = 1 - alpha / A;
-        break;
-    case DSP_LOW_PASS:
-    case DSP_HIGH_PASS:
-        b0 = band->type == DSP_LOW_PASS ? (1 - c) / 2 : (1 + c) / 2;
-        b1 = band->type == DSP_LOW_PASS ? 2 * b0 : -2 * b0;
-        b2 = b0;
-        a0 = 1 + alpha; a1 = -2 * c; a2 = 1 - alpha;
-        break;
-    case DSP_LOW_SHELF:
-    case DSP_HIGH_SHELF: {
-        const double k = 2 * sqrt(A) * alpha;
-        const double p = A + 1, m = A - 1;
-        if (band->type == DSP_LOW_SHELF) {
-            b0 = A * (p - m * c + k); b1 = 2 * A * (m - p * c); b2 = A * (p - m * c - k);
-            a0 = p + m * c + k; a1 = -2 * (m + p * c); a2 = p + m * c - k;
-        } else {
-            b0 = A * (p + m * c + k); b1 = -2 * A * (m + p * c); b2 = A * (p + m * c - k);
-            a0 = p - m * c + k; a1 = 2 * (m - p * c); a2 = p - m * c - k;
-        }
-        break;
-    }
-    default:
-        return false;
-    }
-    coef[0] = b0 / a0; coef[1] = b1 / a0; coef[2] = b2 / a0;
-    coef[3] = a1 / a0; coef[4] = a2 / a0;
-    // Check the actual float32 denominator, including coefficient quantization.
-    return fabs((double)coef[4]) < 1 &&
-           1.0 + coef[3] + coef[4] > 0 && 1.0 - coef[3] + coef[4] > 0;
-}
 
 esp_err_t audio_dsp_init(void)
 {
     pending = xQueueCreate(1, sizeof(bank_t));
     active.bank.bypass = true;
     return pending ? ESP_OK : ESP_ERR_NO_MEM;
+}
+
+static bool in_range(double value, double minimum, double maximum)
+{
+    return isfinite(value) && value >= minimum && value <= maximum;
+}
+
+static bool setup_compressor(compressor_t *dst, const dsp_compressor_t *src)
+{
+    if (!src->enabled) {
+        return true;
+    }
+    if (!in_range(src->threshold_db, -60, 0) || !in_range(src->ratio, 1, 20) ||
+            !in_range(src->attack_ms, 0.1, 100) || !in_range(src->release_ms, 10, 1000) ||
+            !in_range(src->makeup_db, 0, 24)) {
+        return false;
+    }
+    dst->enabled = true;
+    dst->threshold = pow(10, src->threshold_db / 20);
+    dst->exponent = 1 / src->ratio - 1;
+    dst->makeup = pow(10, src->makeup_db / 20);
+    for (size_t rate = 0; rate < DSP_RATES; rate++) {
+        dst->attack[rate] = -expm1(-1000 / (src->attack_ms * dsp_sample_rates[rate]));
+        dst->release[rate] = -expm1(-1000 / (src->release_ms * dsp_sample_rates[rate]));
+    }
+    return true;
 }
 
 bool audio_dsp_prepare(const dsp_profile_t *profile, uint32_t revision)
@@ -95,45 +85,87 @@ bool audio_dsp_prepare(const dsp_profile_t *profile, uint32_t revision)
     bank.revision = revision;
     bank.bypass = profile->bypass;
     bank.gain = pow(10, profile->preamp_db / 20);
+    memcpy(bank.invert, profile->invert, sizeof(bank.invert));
+    if (!setup_compressor(&bank.compressor, &profile->compressor)) {
+        return false;
+    }
     for (size_t ch = 0; ch < DSP_CHANNELS; ch++) {
         if (profile->count[ch] > DSP_BANDS) {
             return false;
         }
         for (size_t i = 0; i < profile->count[ch]; i++) {
             const dsp_band_t *band = &profile->bands[ch][i];
-            const size_t slot = bank.count[ch];
-            for (size_t r = 0; r < DSP_RATES; r++) {
-                if (!make_biquad(band, rates[r], bank.coef[r][ch][slot])) {
+            const bool raw = band->type == DSP_RAW;
+            if (raw && band->enabled) {
+                if (bank.required_rate && bank.required_rate != band->design_rate) {
                     return false;
                 }
+                bank.required_rate = band->design_rate;
             }
-            bank.count[ch] += band->enabled;
+            int sections;
+            for (size_t r = 0; r < DSP_RATES; r++) {
+                float out[DSP_MAX_TEMPLATE_SECTIONS][5];
+                const uint32_t rate = raw ? band->design_rate : dsp_sample_rates[r];
+                sections = dsp_design_iir(band->type, band->hz, band->q, band->db,
+                                          band->order, rate, band->coefficients, out);
+                if (!sections) {
+                    return false;
+                }
+                if (band->enabled) {
+                    if (bank.count[ch] + sections > DSP_MAX_SECTIONS) {
+                        return false;
+                    }
+                    memcpy(bank.coef[r][ch] + bank.count[ch], out, sections * sizeof(out[0]));
+                }
+            }
+            if (band->enabled) {
+                bank.count[ch] += sections;
+            }
         }
     }
     return xQueueOverwrite(pending, &bank) == pdPASS;
 }
 
+static void publish_active(void)
+{
+    atomic_store(&required_rate, active.bank.bypass ? 0 : active.bank.required_rate);
+    atomic_store(&active_revision, active.bank.revision);
+}
+
 void audio_dsp_set_rate(uint32_t rate)
 {
     for (size_t i = 0; i < DSP_RATES; i++) {
-        if (rates[i] == rate) {
+        if (dsp_sample_rates[i] == rate) {
             rate_index = i;
             atomic_store(&sample_rate, rate);
             break;
         }
     }
     memset(active.state, 0, sizeof(active.state));
+    active.compression_gain = 1;
+    atomic_store(&gain_reduction_centidb, 0);
     fade_left = 0;
-    atomic_store(&active_revision, active.bank.revision);
+    publish_active();
 }
 
 uint32_t audio_dsp_active_revision(void) { return atomic_load(&active_revision); }
 uint32_t audio_dsp_sample_rate(void) { return atomic_load(&sample_rate); }
+uint32_t audio_dsp_required_rate(void) { return atomic_load(&required_rate); }
+int32_t audio_dsp_gain_reduction_centidb(void) { return atomic_load(&gain_reduction_centidb); }
+
+static bool muted_by_rate(const chain_t *chain)
+{
+    return chain->bank.required_rate && chain->bank.required_rate != dsp_sample_rates[rate_index];
+}
 
 static void filter(chain_t *chain, size_t ch, size_t frames, float *output)
 {
     if (chain->bank.bypass) {
         memcpy(output, original, frames * sizeof(float));
+        return;
+    }
+    if (muted_by_rate(chain)) {
+        memset(output, 0, frames * sizeof(float));
         return;
     }
     for (size_t i = 0; i < frames; i++) {
@@ -148,6 +180,36 @@ static void filter(chain_t *chain, size_t ch, size_t frames, float *output)
         next = swap;
     }
     memcpy(output, input, frames * sizeof(float));
+}
+
+static void dynamics(chain_t *chain, size_t frames, float output[][DSP_BLOCK_FRAMES])
+{
+    if (chain->bank.bypass || muted_by_rate(chain)) {
+        return;
+    }
+    const compressor_t *comp = &chain->bank.compressor;
+    if (comp->enabled) {
+        const float minimum = 0.00001f; // Bound the meter and avoid log(0).
+        for (size_t i = 0; i < frames; i++) {
+            // One linked detector keeps both channels on the same gain trajectory.
+            const float peak = fmaxf(fabsf(output[0][i]), fabsf(output[1][i]));
+            const float target = peak > comp->threshold ?
+                                 fmaxf(minimum, powf(peak / comp->threshold, comp->exponent)) : 1;
+            const float blend = target < chain->compression_gain ?
+                                comp->attack[rate_index] : comp->release[rate_index];
+            chain->compression_gain += blend * (target - chain->compression_gain);
+            const float gain = chain->compression_gain * comp->makeup;
+            output[0][i] *= gain;
+            output[1][i] *= gain;
+        }
+    }
+    for (size_t ch = 0; ch < DSP_CHANNELS; ch++) {
+        if (chain->bank.invert[ch]) {
+            for (size_t i = 0; i < frames; i++) {
+                output[ch][i] = -output[ch][i];
+            }
+        }
+    }
 }
 
 static float pcm_sample(const uint8_t *src, uint8_t bits)
@@ -188,20 +250,23 @@ void audio_dsp_process(uint8_t *pcm, size_t frames, uint8_t bits)
     if (frames == 0 || frames > DSP_BLOCK_FRAMES) {
         return;
     }
-    const size_t fade_frames = rates[rate_index] / 100;
+    const size_t fade_frames = dsp_sample_rates[rate_index] / 100;
     if (!fade_left && uxQueueMessagesWaiting(pending)) {
         // Receive directly into the spare structure. Avoid copying a bank onto the task stack.
         previous = active;
         if (xQueueReceive(pending, &active.bank, 0) == pdPASS) {
             memset(active.state, 0, sizeof(active.state));
+            active.compression_gain = previous.bank.compressor.enabled && !previous.bank.bypass ?
+                                      previous.compression_gain : 1;
             if (!previous.bank.bypass || !active.bank.bypass) {
                 fade_left = fade_frames;
             } else {
-                atomic_store(&active_revision, active.bank.revision);
+                publish_active();
             }
         }
     }
     if (active.bank.bypass && !fade_left) {
+        atomic_store(&gain_reduction_centidb, 0);
         return;
     }
 
@@ -210,21 +275,32 @@ void audio_dsp_process(uint8_t *pcm, size_t frames, uint8_t bits)
         for (size_t i = 0; i < frames; i++) {
             original[i] = pcm_sample(pcm + (i * DSP_CHANNELS + ch) * bytes, bits);
         }
-        filter(&active, ch, frames, current_samples);
+        filter(&active, ch, frames, current_samples[ch]);
         if (fade_left) {
-            filter(&previous, ch, frames, old_samples);
+            filter(&previous, ch, frames, old_samples[ch]);
         }
+    }
+    dynamics(&active, frames, current_samples);
+    if (fade_left) {
+        dynamics(&previous, frames, old_samples);
+    }
+    int32_t reduction = 0;
+    if (active.bank.compressor.enabled && !active.bank.bypass && !muted_by_rate(&active)) {
+        reduction = lrintf(-2000 * log10f(active.compression_gain));
+    }
+    atomic_store(&gain_reduction_centidb, reduction);
+    for (size_t ch = 0; ch < DSP_CHANNELS; ch++) {
         for (size_t i = 0; i < frames; i++) {
-            float sample = current_samples[i];
+            float sample = current_samples[ch][i];
             if (i < fade_left) {
                 const float mix = (float)(fade_frames - fade_left + i + 1) / fade_frames;
-                sample = old_samples[i] + (sample - old_samples[i]) * mix;
+                sample = old_samples[ch][i] + (sample - old_samples[ch][i]) * mix;
             }
             put_sample(pcm + (i * DSP_CHANNELS + ch) * bytes, bits, sample);
         }
     }
     fade_left = fade_left > frames ? fade_left - frames : 0;
     if (!fade_left) {
-        atomic_store(&active_revision, active.bank.revision);
+        publish_active();
     }
 }

@@ -1,8 +1,9 @@
 mod device;
+mod iir_analysis;
 mod profile;
 
 use device::{Device, Port, Status};
-use profile::{Curve, Profile};
+use profile::{Curve, Profile, SelectedBand};
 use serde_json::json;
 use std::{
     fs,
@@ -65,8 +66,22 @@ async fn save_to_device(
 }
 
 #[tauri::command]
-fn preview(profile: Profile, sample_rate: u32) -> Result<Curve, String> {
-    profile.response(sample_rate)
+fn preview(
+    profile: Profile,
+    sample_rate: u32,
+    selected: Option<SelectedBand>,
+) -> Result<Curve, String> {
+    profile.response(sample_rate, selected)
+}
+
+#[tauri::command]
+fn analyze_iir(
+    profile: Profile,
+    sample_rate: u32,
+    channel: usize,
+    selected: Option<SelectedBand>,
+) -> Result<iir_analysis::Analysis, String> {
+    profile.analysis(sample_rate, channel, selected)
 }
 
 #[tauri::command]
@@ -125,6 +140,7 @@ fn main() {
             apply,
             save_to_device,
             preview,
+            analyze_iir,
             import_profile,
             list_presets,
             store_preset,

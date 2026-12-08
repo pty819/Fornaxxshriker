@@ -4,17 +4,26 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "esp_err.h"
+#include "iir_design.h"
 
-enum { DSP_BANDS = 15, DSP_BLOCK_FRAMES = 96, DSP_CHANNELS = 2, DSP_RATES = 4 };
-typedef enum { DSP_PEAK, DSP_LOW_SHELF, DSP_HIGH_SHELF, DSP_LOW_PASS, DSP_HIGH_PASS } dsp_type_t;
+enum { DSP_BANDS = 15, DSP_BLOCK_FRAMES = 96, DSP_CHANNELS = 2 };
 typedef struct {
     dsp_type_t type;
     double hz, q, db;
+    uint32_t order, design_rate;
+    double coefficients[5];
     bool enabled;
 } dsp_band_t;
 typedef struct {
+    bool enabled;
+    double threshold_db, ratio, attack_ms, release_ms, makeup_db;
+} dsp_compressor_t;
+
+typedef struct {
     bool bypass;
     double preamp_db;
+    dsp_compressor_t compressor;
+    bool invert[DSP_CHANNELS];
     size_t count[DSP_CHANNELS];
     dsp_band_t bands[DSP_CHANNELS][DSP_BANDS];
 } dsp_profile_t;
@@ -27,3 +36,5 @@ void audio_dsp_set_rate(uint32_t sample_rate);
 void audio_dsp_process(uint8_t *pcm, size_t frames, uint8_t bits);
 uint32_t audio_dsp_active_revision(void);
 uint32_t audio_dsp_sample_rate(void);
+uint32_t audio_dsp_required_rate(void);
+int32_t audio_dsp_gain_reduction_centidb(void);
