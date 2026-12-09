@@ -1,15 +1,13 @@
 # 双 HA-816／ACM8816 功放载板
 
-**当前版本是 R2.7，状态为首板验证。** 板框 222 × 112 mm，四层，24 V 输入，双 8 Ω BTL 输出。ESP32-P4M 通过 USB 单独供电，和载板共地。
+**当前版本为 R2.9，待首板验证。** 板框 222 × 130 mm，四层，24 V 输入，双 8 Ω BTL 输出。ESP32-P4M 通过 USB 单独供电，和载板共地。R2.9 沿用 R2.8 的 Placement V2 布线，更新了 64 个位号的采购料号。
 
 | 文件 | 用途 |
 | --- | --- |
-| [R2.7 嘉立创 EDA 专业版工程](Fornaxxshriker-ACM8816-R2.7/Fornaxxshriker-ACM8816-R2.7.eprj3) | 打开前保留同目录的 `pcb/` 和 `sch/` |
-| [可编辑工程 ZIP](releases/r2.7/Fornaxxshriker-ACM8816-R2.7-Project.zip) | 解压后打开 `.eprj3`，包含原理图与 PCB |
-| [Gerber 与钻孔 ZIP](releases/r2.7/Fornaxxshriker-ACM8816-R2.7-Gerber.zip) | 四层首板制板，板框 222 × 112 mm |
-| [PCB 源文件](Fornaxxshriker-ACM8816-R2.7/pcb/Carrier%204L.epcb2) · [原理图预览](acm8816-carrier-r2.7-schematic.svg) · [装配图](acm8816-carrier-r2.7-assembly.png) | 查看布线、拓扑和封装 |
-| [987 nF 完整 BOM](acm8816-carrier-r2.7-bom.csv) · [470 nF 对照 BOM](acm8816-carrier-r2.6-bom-470nf.csv) | 两张表用于同一块 PCB。两种配置均保留 RC 阻尼和钳位 |
-| [R2.7 改版说明](acm8816-carrier-r2.7.md) · [仿真参数、波形和 CSV](simulation/r2.7/README.md) | 复核设计取舍与模型边界 |
+| [R2.9 可编辑工程 ZIP](releases/r2.9/Fornaxxshriker-ACM8816-R2.9-Project.zip) · [嘉立创 EDA 专业版工程目录](Fornaxxshriker-ACM8816-R2.9/) | 解压后打开 `.eprj3`，同目录保留 `pcb/` 和 `sch/` |
+| [R2.9 PCB 源文件](Fornaxxshriker-ACM8816-R2.9/pcb/Carrier%204L.epcb2) · [装配与铜层预览](acm8816-carrier-r2.8.md) | R2.8 的布局和布线预览也适用于 R2.9 |
+| [987 nF 主 BOM](acm8816-carrier-r2.9-bom.csv) · [470 nF 对照 BOM](acm8816-carrier-r2.9-bom-470nf.csv) | 两份 BOM 对应同一块 PCB，两种装配均保留 RC 阻尼和钳位 |
+| [R2.9 国产化说明](acm8816-carrier-r2.9.md) · [LC 仿真、图和 SPICE 网表](simulation/r2.9/README.md) | 采购料号、首板保留项、频响、纹波和容差扫描 |
 | [Sphinx 载板文档](../docs/carrier.rst) · [设计历程与经验](../docs/carrier-notes.rst) | 线束、上电和几轮改版的依据 |
 
 ## 版本记录
@@ -22,6 +20,8 @@
 | R2.4 | [完整 Demo 输出、MKP、供电和控制补全](acm8816-carrier-r2.4.md) |
 | R2.5 | [双 Buck、USB 独立供电和掉电接口保护](acm8816-carrier-r2.5.md) |
 | R2.6 | [输出区收紧、U3 阻尼和 24 V 入口保护](acm8816-carrier-r2.6.md) |
-| R2.7 | [左侧线束、器件位置和铜箔间距](acm8816-carrier-r2.7.md) |
+| R2.7 | [左侧线束、器件位置和铜箔间距](acm8816-carrier-r2.7.md) · [222 × 112 mm 历史制板包](releases/r2.7/) · [电源与 LC 仿真](simulation/r2.7/README.md) |
+| R2.8 | [Placement V2、222 × 130 mm 与四层布线](acm8816-carrier-r2.8.md) |
+| R2.9 | [国产化工程和装配选型](acm8816-carrier-r2.9.md) · [输出 LC 仿真](simulation/r2.9/README.md) |
 
-旧版工程用于追溯。首板应使用同一版本的 PCB、原理图和装配说明。供应商的 PADS 工程与寄存器配置文件从原渠道获取，仓库保留本项目绘制的工程和核对笔记。
+R2.9 的制板文件需从对应嘉立创工程导出。现有 Gerber ZIP 对应历史版本 R2.7。首板应使用同一版本的 PCB、原理图和装配说明。供应商的 PADS 工程与寄存器配置文件从原渠道获取，仓库保留本项目绘制的工程和核对笔记。

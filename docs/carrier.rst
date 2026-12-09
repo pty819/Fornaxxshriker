@@ -1,19 +1,18 @@
 双 HA-816 功放载板
 ==========================
 
-当前版本 R2.7 是面向双声道 8 Ω 喇叭的四层首板，板框 222 × 112 mm。两块 HA-816 核心板各承担一个声道，ESP32-P4M 负责 USB 音频和板上 DSP。PCB 和原理图已在嘉立创 EDA 专业版通过规则检查，实际模块、线束、供电和带载波形仍需首板验证。
+当前版本 R2.9 是面向双声道 8 Ω 喇叭的四层首板，板框 222 × 130 mm。两块 HA-816 核心板各承担一个声道，ESP32-P4M 负责 USB 音频和板上 DSP。PCB 和原理图已在嘉立创 EDA 专业版通过规则检查，实际模块、线束、供电和带载波形仍需首板验证。
 
 工程和装配资料
 --------------
 
-* :download:`R2.7 可编辑工程 ZIP <../hardware/releases/r2.7/Fornaxxshriker-ACM8816-R2.7-Project.zip>`，解压后打开 ``.eprj3``。也可从 `R2.7 嘉立创工程目录 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware/Fornaxxshriker-ACM8816-R2.7>`_ 下载源文件并保留 ``pcb/`` 和 ``sch/``。
-* :download:`R2.7 制板 Gerber ZIP <../hardware/releases/r2.7/Fornaxxshriker-ACM8816-R2.7-Gerber.zip>`，包含四层铜、板框、阻焊、丝印和钻孔。按四层板提交，板框为 222 × 112 mm。制板前用厂商预览确认板框、层序和钻孔。
-* :download:`R2.7 原理图 SVG <../hardware/acm8816-carrier-r2.7-schematic.svg>`
-* :download:`987 nF 完整 BOM <../hardware/acm8816-carrier-r2.7-bom.csv>` 和 :download:`470 nF 对照 BOM <../hardware/acm8816-carrier-r2.6-bom-470nf.csv>`。两份 BOM 对应同一块 R2.7 PCB。对照方案只将 C31–C38 设为 DNP。
-* `历史版本与验证记录 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware>`_ 涵盖 R0 至 R2.7。最新布局和取舍见 :doc:`carrier-notes`。
+* :download:`R2.9 可编辑工程 ZIP <../hardware/releases/r2.9/Fornaxxshriker-ACM8816-R2.9-Project.zip>`，解压后打开 ``.eprj3``，保留同目录的 ``pcb/`` 和 ``sch/``。
+* :download:`987 nF 主 BOM <../hardware/acm8816-carrier-r2.9-bom.csv>` 和 :download:`470 nF 对照 BOM <../hardware/acm8816-carrier-r2.9-bom-470nf.csv>`。两份 BOM 对应同一块 R2.9 PCB。对照方案只将 C31–C38 设为 DNP。
+* R2.9 的 Gerber 与钻孔需从对应工程导出。:download:`R2.7 历史制板包 <../hardware/releases/r2.7/Fornaxxshriker-ACM8816-R2.7-Gerber.zip>` 对应 222 × 112 mm 的旧版。
+* `历史版本与验证记录 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware>`_ 涵盖 R0 至 R2.9。布局、国产化取舍和仿真见 :doc:`carrier-notes`。
 
-.. figure:: ../hardware/acm8816-carrier-r2.7-assembly.png
-   :alt: R2.7 双 HA-816 载板装配层和铜线预览
+.. figure:: ../hardware/acm8816-carrier-r2.8-assembly.png
+   :alt: R2.8 和 R2.9 双 HA-816 载板的装配和布线预览
    :width: 100%
 
    左侧为 ESP32 线束和接口保护，中间是两块功放核心板，右侧为两路 BTL 输出。
@@ -44,7 +43,7 @@
    * - J7 / J8
      - 左、右喇叭端子，各声道的喇叭跨接本声道 P、N 两端。
 
-R2.7 沿用原厂 Demo 的输出结构。每条 BTL 输出腿串联 10 µH，滤波后有 470 nF + 470 nF + 47 nF 对地电容和 10 Ω 串 100 nF 阻尼支路，开关端有 SS58B 钳位。全部输出电容为 MKP。功放高频去耦仍使用 MLCC。
+R2.9 沿用原厂 Demo 的输出结构。每条 BTL 输出腿串联 10 µH，滤波后有 470 nF + 470 nF + 47 nF 对地电容和 10 Ω 串 100 nF 阻尼支路，开关端有 SS58B 钳位。全部输出电容为 MKP。功放高频去耦仍使用 MLCC。
 
 首板上电
 --------

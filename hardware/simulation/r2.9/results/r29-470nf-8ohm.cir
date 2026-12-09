@@ -1,0 +1,36 @@
+R2.9 dual HA-816 carrier, one channel BTL
+V_p sw_p 0 DC 0 AC 0.5 0
+L_p sw_p ld_p 10u
+R_p ld_p pre_p 27m
+Rt_p pre_p t_p 16.7m
+Lt_p t_p out_p 30n
+Rd_p pre_p rd_p 10
+Ld_p rd_p dl_p 12n
+Resrd_p dl_p cd_p 30m
+Cd_p cd_p 0 100n
+Lc_p0 pre_p lc_p0 20n
+Rc_p0 lc_p0 cc_p0 10m
+C_p0 cc_p0 0 470n
+V_n sw_n 0 DC 0 AC 0.5 180
+L_n sw_n ld_n 10u
+R_n ld_n pre_n 27m
+Rt_n pre_n t_n 17.9m
+Lt_n t_n out_n 30n
+Rd_n pre_n rd_n 10
+Ld_n rd_n dl_n 12n
+Resrd_n dl_n cd_n 30m
+Cd_n cd_n 0 100n
+Lc_n0 pre_n lc_n0 20n
+Rc_n0 lc_n0 cc_n0 10m
+C_n0 cc_n0 0 470n
+Rload out_p out_n 8
+.control
+set wr_singlescale
+set wr_vecnames
+ac dec 240 20 2Meg
+let gain_db = db(v(out_p,out_n))
+let phase_deg = cph(v(out_p,out_n))*180/pi
+wrdata wave.dat gain_db phase_deg
+quit
+.endc
+.end
