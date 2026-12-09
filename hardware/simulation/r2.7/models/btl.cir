@@ -1,0 +1,30 @@
+R2.7 per-leg BTL output, identical P and N filter legs
+.param Lmain=$inductor DCR=27m Rwire=20m Lwire=30n Rload=$load Lload=$load_ind
+Vplus swp 0 $plus
+Vminus swn 0 $minus
+
+* Main shunts, board parasitics, and the optional post-inductor RC branch.
+.subckt leg sw out
+L1 sw ld {Lmain}
+R1 ld pre {DCR}
+$shunts
+$damping
+Rwire pre post {Rwire}
+Lwire post out {Lwire}
+.ends leg
+
+Xp swp outp leg
+Xn swn outn leg
+* The speaker floats between the two outputs.
+Rload outp voice {Rload}
+Lload voice outn {Lload}
+Bdiff differential 0 V=V(outp,outn)
+Bcm common 0 V=(V(outp)+V(outn))/2
+
+.control
+set wr_singlescale
+set wr_vecnames
+$analysis
+quit
+.endc
+.end

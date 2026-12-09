@@ -1,0 +1,68 @@
+﻿Reference,Qty,Footprint,Part or specification,Assembly
+J1,1,TERM_1X02_5P08,Phoenix Contact 1715721,FIT
+F1,1,FUSE_2410,Littelfuse 0454003.MR 3 A time lag; qualify inrush,VERIFY
+Q1,1,SMC_DO214AB,Diodes B560C-13-F (C85100); stripe on pad 2,FIT
+D1,1,SMC_DO214AB,Unpopulated TVS; clamp voltage to suit 36 V max buck inputs,DNP
+C1,1,C_RADIAL_D10_P5,"Panasonic EEU-FR1H221 (C407949), 220 uF 50 V D10 P5",FIT
+PS1,1,K78_EVISUN_SIP3,"EVISUN K7812-2000R3 (C46641461), 12 V / 2 A",FIT
+PS2,1,K78_EVISUN_SIP3,"EVISUN K7805-2000R3 (C46641460), 5 V / 2 A",FIT
+PS3,1,SOT223_CJ6109GW,"JSCJ CJ6109A33GW (C17703064), 3.3 V; 1=GND 2+tab=OUT 3=IN",FIT
+C2,1,C_1210,10 uF 16 V X7R 1210; check effective capacitance,FIT
+C3,1,C_1210,"TDK C3225X7R1H226M250AC, 22 uF 50 V X7R 1210",FIT
+C4,1,C_1210,10 uF 16 V X7R 1210; check effective capacitance,FIT
+C5,1,C_1210,"TDK C3225X7R1H226M250AC, 22 uF 50 V X7R 1210",FIT
+C6,1,C_1210,"FH 1210B226K250NT (C5204920), 22 uF 25 V X7R 1210",FIT
+C7,1,C_1210,"FH 1210B226K250NT (C5204920), 22 uF 25 V X7R 1210",FIT
+J9,1,HDR_1X08_2P54,1x8 2.54 mm plated header; harness keyed on build,FIT
+U1,1,HA816M_21_FROM_ASC,HA-816 / ACM8816 module L; confirm purchased mechanics and 24 V PVDD,VERIFY
+J5,1,HDR_1X05_2P54,1x5 2.54 mm control header,FIT
+J7,1,TERM_1X02_5P08,Phoenix Contact 1715721; float speaker return,FIT
+FB1,1,R_1206,0 ohm 1206 bias link; confirm 12 V branch current,FIT
+C10,1,C_1210,10 uF 25 V X7R 1210,FIT
+C11,1,C_1210,100 nF 50 V X7R 1210,FIT
+C12,1,C_1210,100 nF 50 V X7R 1210,FIT
+C17,1,C_RADIAL_D10_P5,"100 uF 50 V low-ESR 105 C, D10 P5",FIT
+L11,1,XAL6060,"Coilcraft XAL6060-103MEC (C5329540), 10 uH, 7.6 A Isat",FIT
+C13,1,C_1210,"KEMET C1210C474K1RACTU, 470 nF 100 V X7R; bench reference",FIT
+R17,1,R_1206,RC damping resistor 1206; tune after test,DNP
+C15,1,C_1210,RC damping capacitor 1210; tune after test,DNP
+D11,1,SMA_DO214AC,Switch-node clamp SMA; verify polarity and value,DNP
+L12,1,XAL6060,"Coilcraft XAL6060-103MEC (C5329540), 10 uH, 7.6 A Isat",FIT
+C14,1,C_1210,"KEMET C1210C474K1RACTU, 470 nF 100 V X7R; bench reference",FIT
+R18,1,R_1206,RC damping resistor 1206; tune after test,DNP
+C16,1,C_1210,RC damping capacitor 1210; tune after test,DNP
+D12,1,SMA_DO214AC,Switch-node clamp SMA; verify polarity and value,DNP
+R11,1,R_0805,"0 ohm 0805, I2C SCL link",VERIFY
+R12,1,R_0805,"0 ohm 0805, I2C SDA link",VERIFY
+R13,1,R_0805,4.7k 1% 0805 SCL pull-up,OPTION
+R14,1,R_0805,4.7k 1% 0805 SDA pull-up,OPTION
+R15,1,R_0805,Module pin 1 strap; fit after function confirmed,DNP
+R16,1,R_0805,10k 1% 0805 PDN pull-down; verify polarity,VERIFY
+U2,1,HA816M_21_FROM_ASC,HA-816 / ACM8816 module R; confirm purchased mechanics and 24 V PVDD,VERIFY
+J6,1,HDR_1X05_2P54,1x5 2.54 mm control header,FIT
+J8,1,TERM_1X02_5P08,Phoenix Contact 1715721; float speaker return,FIT
+FB2,1,R_1206,0 ohm 1206 bias link; confirm 12 V branch current,FIT
+C20,1,C_1210,10 uF 25 V X7R 1210,FIT
+C21,1,C_1210,100 nF 50 V X7R 1210,FIT
+C22,1,C_1210,100 nF 50 V X7R 1210,FIT
+C27,1,C_RADIAL_D10_P5,"100 uF 50 V low-ESR 105 C, D10 P5",FIT
+L21,1,XAL6060,"Coilcraft XAL6060-103MEC (C5329540), 10 uH, 7.6 A Isat",FIT
+C23,1,C_1210,"KEMET C1210C474K1RACTU, 470 nF 100 V X7R; bench reference",FIT
+R27,1,R_1206,RC damping resistor 1206; tune after test,DNP
+C25,1,C_1210,RC damping capacitor 1210; tune after test,DNP
+D21,1,SMA_DO214AC,Switch-node clamp SMA; verify polarity and value,DNP
+L22,1,XAL6060,"Coilcraft XAL6060-103MEC (C5329540), 10 uH, 7.6 A Isat",FIT
+C24,1,C_1210,"KEMET C1210C474K1RACTU, 470 nF 100 V X7R; bench reference",FIT
+R28,1,R_1206,RC damping resistor 1206; tune after test,DNP
+C26,1,C_1210,RC damping capacitor 1210; tune after test,DNP
+D22,1,SMA_DO214AC,Switch-node clamp SMA; verify polarity and value,DNP
+R21,1,R_0805,"0 ohm 0805, I2C SCL link",VERIFY
+R22,1,R_0805,"0 ohm 0805, I2C SDA link",VERIFY
+R23,1,R_0805,4.7k 1% 0805 SCL pull-up,OPTION
+R24,1,R_0805,4.7k 1% 0805 SDA pull-up,OPTION
+R25,1,R_0805,Module pin 1 strap; fit after function confirmed,DNP
+R26,1,R_0805,10k 1% 0805 PDN pull-down; verify polarity,VERIFY
+H1,1,M3_NPTH,3.2 mm NPTH mounting provision,MECH
+H2,1,M3_NPTH,3.2 mm NPTH mounting provision,MECH
+H3,1,M3_NPTH,3.2 mm NPTH mounting provision,MECH
+H4,1,M3_NPTH,3.2 mm NPTH mounting provision,MECH

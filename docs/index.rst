@@ -12,3 +12,5 @@ Fornaxxshriker 将电脑发来的 USB 音频送入 ESP32‑P4。固件可以在�
    dsp-theory
    protocol
    validation
+   carrier
+   carrier-notes

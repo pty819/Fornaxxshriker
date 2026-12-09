@@ -1,0 +1,90 @@
+{
+  "name": "Fornaxxshriker-ACM8816-R2.5",
+  "owner_uuid": "217f6ed0fcc43b59",
+  "creator_uuid": "217f6ed0fcc43b59",
+  "created_at": "2026-12-09 14:27:54",
+  "updated_at": "2026-12-09 14:27:54",
+  "modifier_uuid": "217f6ed0fcc43b59",
+  "content": "Dual HA-816 ACM8816 carrier | 24 V DC | 8 ohm BTL stereo | full OEM output",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "80b9f544f9fb536b": {
+        "uuid": "80b9f544f9fb536b",
+        "title": "Carrier",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "a1c7405b795c8e51": {
+        "uuid": "a1c7405b795c8e51",
+        "name": "Carrier",
+        "board": "80b9f544f9fb536b",
+        "source": "",
+        "version": "1796797674438",
+        "updateTime": 1796797674438
+      }
+    },
+    "sheets": {
+      "d8c1a8b9438cdbd3": {
+        "uuid": "d8c1a8b9438cdbd3",
+        "title": "Carrier R2.5",
+        "schematic_uuid": "a1c7405b795c8e51",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796797674438",
+        "updateTime": 1796797674438
+      }
+    },
+    "pcbs": {
+      "518d19fa94e6d950": {
+        "uuid": "518d19fa94e6d950",
+        "title": "Carrier 4L",
+        "board": "80b9f544f9fb536b",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796797919471",
+        "updateTime": 1796797919471
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "217f6ed0fcc43b59"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+R2.7 simplified 24 V source, reverse protection and eFuse startup
+.param Rsource=$resistance Rq=15m Refuse=31m Cbulk=$bulk
+.param Imax=$limit Vclamp=32.8
+
+* Source/cable resistance and the conducting reverse-polarity switch.
+Vsupply src 0 PWL(0 0 1m 24 $supply_tail)
+Rsource src input {Rsource}
+Rq input ef_in {Rq}
+Vslew slew 0 PWL(0 0 2m 0 $ramp_finish 24 220m 24)
+* A unidirectional behavioral pass element draws its current from EF_IN.
+* Use the same RON for the tracking loop and the fully enhanced voltage drop.
+Bef ef_in pvdd I=V(ef_in)>14.5 ? min({Imax},max(0,(min(V(ef_in),min(V(slew),{Vclamp}))-V(pvdd))/{Refuse})) : 0
+Resr pvdd stored 15m
+Cbulk stored 0 {Cbulk}
+Rbleed pvdd 0 100k
+
+* Estimated combined auxiliary input power; enable gradually as the rail rises.
+Baux pvdd 0 I=3*min(1,max(0,(V(pvdd)-15)/2))/max(V(pvdd),12)
+* Vload encodes total speaker output watts; divide by the assumed power-stage efficiency.
+Vload watts 0 PWL($load_wave)
+Bamp pvdd 0 I=V(watts)*min(1,max(0,(V(pvdd)-14)/2))/(0.90*max(V(pvdd),12))
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 10u 220m 0 10u
+let input_a = -i(Vsupply)
+let efuse_w = input_a*(v(ef_in)-v(pvdd))
+wrdata wave.dat v(src) v(input) v(ef_in) v(pvdd) input_a efuse_w v(watts)
+quit
+.endc
+.end
