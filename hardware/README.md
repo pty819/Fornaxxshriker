@@ -4,6 +4,8 @@
 
 | 文件 | 用途 |
 | --- | --- |
+| [R2.9 制板与采购整包](releases/r2.9/Fornaxxshriker-ACM8816-R2.9-Board-and-Purchase.zip) · [下单参数与说明](releases/r2.9/) | 下载同一版本的制板、工程和采购文件 |
+| [R2.9 Gerber 与钻孔 ZIP](releases/r2.9/Fornaxxshriker-ACM8816-R2.9-Gerber.zip) · [987 nF 合并采购清单](releases/r2.9/Fornaxxshriker-ACM8816-R2.9-Purchase-987nF.csv) | Gerber ZIP 可直接上传裸板订单。采购数量按单板计算 |
 | [R2.9 可编辑工程 ZIP](releases/r2.9/Fornaxxshriker-ACM8816-R2.9-Project.zip) · [嘉立创 EDA 专业版工程目录](Fornaxxshriker-ACM8816-R2.9/) | 解压后打开 `.eprj3`，同目录保留 `pcb/` 和 `sch/` |
 | [R2.9 PCB 源文件](Fornaxxshriker-ACM8816-R2.9/pcb/Carrier%204L.epcb2) · [装配与铜层预览](acm8816-carrier-r2.8.md) | R2.8 的布局和布线预览也适用于 R2.9 |
 | [987 nF 主 BOM](acm8816-carrier-r2.9-bom.csv) · [470 nF 对照 BOM](acm8816-carrier-r2.9-bom-470nf.csv) | 两份 BOM 对应同一块 PCB，两种装配均保留 RC 阻尼和钳位 |
@@ -24,4 +26,4 @@
 | R2.8 | [Placement V2、222 × 130 mm 与四层布线](acm8816-carrier-r2.8.md) |
 | R2.9 | [国产化工程和装配选型](acm8816-carrier-r2.9.md) · [输出 LC 仿真](simulation/r2.9/README.md) |
 
-R2.9 的制板文件需从对应嘉立创工程导出。现有 Gerber ZIP 对应历史版本 R2.7。首板应使用同一版本的 PCB、原理图和装配说明。供应商的 PADS 工程与寄存器配置文件从原渠道获取，仓库保留本项目绘制的工程和核对笔记。
+首板应使用同一版本的制板包和装配说明。供应商的 PADS 工程与寄存器配置文件从原渠道获取，仓库保留本项目绘制的工程和核对笔记。

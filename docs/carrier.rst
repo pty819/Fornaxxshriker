@@ -6,9 +6,11 @@
 工程和装配资料
 --------------
 
+* :download:`R2.9 制板与采购整包 <../hardware/releases/r2.9/Fornaxxshriker-ACM8816-R2.9-Board-and-Purchase.zip>`，包含 Gerber、工程、BOM、装配图和下单说明。
+* :download:`R2.9 Gerber 与钻孔 ZIP <../hardware/releases/r2.9/Fornaxxshriker-ACM8816-R2.9-Gerber.zip>` 可上传裸板订单。FR-4 四层，222 × 130 mm，名义板厚 1.6 mm，外层铜 1 oz，内层铜 0.5 oz。板厂预览中检查四层铜、板框、孔位。
 * :download:`R2.9 可编辑工程 ZIP <../hardware/releases/r2.9/Fornaxxshriker-ACM8816-R2.9-Project.zip>`，解压后打开 ``.eprj3``，保留同目录的 ``pcb/`` 和 ``sch/``。
 * :download:`987 nF 主 BOM <../hardware/acm8816-carrier-r2.9-bom.csv>` 和 :download:`470 nF 对照 BOM <../hardware/acm8816-carrier-r2.9-bom-470nf.csv>`。两份 BOM 对应同一块 R2.9 PCB。对照方案只将 C31–C38 设为 DNP。
-* R2.9 的 Gerber 与钻孔需从对应工程导出。:download:`R2.7 历史制板包 <../hardware/releases/r2.7/Fornaxxshriker-ACM8816-R2.7-Gerber.zip>` 对应 222 × 112 mm 的旧版。
+* :download:`987 nF 首板合并采购清单 <../hardware/releases/r2.9/Fornaxxshriker-ACM8816-R2.9-Purchase-987nF.csv>` 的数量按一块载板计算。采购前确认两块 HA-816 核心板的版本和封装，并按清单核对 F1。
 * `历史版本与验证记录 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware>`_ 涵盖 R0 至 R2.9。布局、国产化取舍和仿真见 :doc:`carrier-notes`。
 
 .. figure:: ../hardware/acm8816-carrier-r2.8-assembly.png
