@@ -6,6 +6,7 @@
 | --- | --- |
 | [R3.0 制板与采购整包](releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Board-and-Purchase.zip) · [下单说明](releases/r3.0/) | Gerber、可编辑工程和采购资料 |
 | [R3.0 Gerber 与钻孔 ZIP](releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Gerber.zip) · [嘉立创工程](Fornaxxshriker-ACM8816-R3.0/) | 上传 Gerber ZIP 订裸板，打开工程可继续编辑 |
+| [R3.0 PCB 顶面图](acm8816-carrier-r3.0-pcb-top.png) · [底面图](acm8816-carrier-r3.0-pcb-bottom.png) | 从 R3.0 Gerber 渲染，显示焊盘、走线及钻孔 |
 | [逐位号 BOM](acm8816-carrier-r3.0-bom.csv) · [987 nF 采购](releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Purchase-987nF.csv) · [470 nF 采购](releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Purchase-470nF.csv) | 按所选装配数量采购 |
 | [R3.0 选型与电路变更](acm8816-carrier-r3.0-sourcing.md) · [R2.9 LC 仿真](simulation/r2.9/README.md) | 最新改版说明与上一版 LC 对照数据 |
 | [Sphinx 载板文档](../docs/carrier.rst) · [设计历程与经验](../docs/carrier-notes.rst) | 接线、首板验证和版本取舍 |
