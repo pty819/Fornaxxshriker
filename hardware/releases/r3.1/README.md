@@ -4,6 +4,8 @@
 
 [Gerber ZIP](Fornaxxshriker-ACM8816-R3.1-Gerber.zip) · [可编辑工程 ZIP](Fornaxxshriker-ACM8816-R3.1-Project.zip) · [逐位号 BOM](../../acm8816-carrier-r3.1-bom.csv) · [987 nF 采购](Fornaxxshriker-ACM8816-R3.1-Purchase-987nF.csv) · [470 nF 采购](Fornaxxshriker-ACM8816-R3.1-Purchase-470nF.csv) · [PCB 顶面](../../acm8816-carrier-r3.1-pcb-top.png) · [PCB 底面](../../acm8816-carrier-r3.1-pcb-bottom.png)
 
+采购编码已按嘉立创工程核对。R69 用 C17609（3.24 kΩ），R70 用 C17834（806 Ω），C61 用 C57112（10 nF）。此前下载的 R3.1 表格需以这里的新版为准。
+
 ## 装配间距
 
 间距按 CAD 元件装配包络边缘计算。两种 LC 装配以及 Buck 输入的 2220、并联 1210 选项均纳入核对。审查共 128 个器件位置、8,128 对组合，包含默认空焊的备选器件位置。裸铜测试点未作为实体器件计算。
