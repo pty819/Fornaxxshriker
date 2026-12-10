@@ -1,0 +1,4 @@
+﻿Designators,Baseline MPN,Baseline LCSC,Candidate MPN,Candidate LCSC,Approval gate,Candidate source
+C6 C7 C10 C20,1210B226K250NT,C5204920,TCC1210X7R226K250MT,C49118556,"Qualified alternative only; compare effective C, ripple, ESR and thermal behavior at actual rail voltage. Both candidates Extended.",https://jlcpcb.com/partdetail/C49118556
+C18 C28 C59,1210B105K500NT,,CGA1210X7R105K500NT / CGA1210X7R105K101QT,C52037848 / C51704740,50 V / 100 V nominal alternatives; match thickness and DC-bias behavior; availability and SMT status not verified.,https://www.lcsc.com/product-detail/C52037848.html ; https://www.lcsc.com/product-detail/C51704740.html
+C40 C41 C42 C43 C44 C45 C46 C47 C48,0603B104K500NT,C30926,CC0603KRX7R9BB104,C14663,"Basic candidate, Taiwan supplier; original FH C30926 remains the mainland default. Choose one SKU for all 9 only after sourcing approval.",https://jlcpcb.com/partdetail/C14663

@@ -1,0 +1,13 @@
+# R3.2 制板与采购
+
+R3.2 以 R3.1 的 PCB 为基线，按 R3.2 采购评审表发布。C3、C5 默认装信昌 2220 的 22 µF、50 V X7R，C53–C58 为默认空焊的备选位。每腿 987 nF 主装配和 470 nF 对照装配分别需要 115、107 件物料。
+
+- [制板 Gerber ZIP](Fornaxxshriker-ACM8816-R3.2-Gerber.zip)。FR-4 四层，222 × 130 mm，1.6 mm，外层铜 1 oz，内层铜 0.5 oz。依次为 GTL、G1 地、G2 PVDD、GBL。
+- [可编辑嘉立创工程](Fornaxxshriker-ACM8816-R3.2-Project.zip)。解压后打开工程文件。
+- [逐位号 BOM](../../acm8816-carrier-r3.2-bom.csv) · [987 nF 采购](Fornaxxshriker-ACM8816-R3.2-Purchase-987nF.csv) · [470 nF 采购](Fornaxxshriker-ACM8816-R3.2-Purchase-470nF.csv) · [候选物料表](Fornaxxshriker-ACM8816-R3.2-AVL.csv)。
+
+R70 正式料号为厚声 TC0525B8060T5G（C2989389），806 Ω、±0.1%、125 mW。厂商 0805 本体标称 2.00 × 1.25 mm，最大尺寸 2.15 × 1.40 mm，适配原 R70 焊盘和装配包络。厚声 C17834 是同阻值的 ±1% 备选。R69 用 C17609，C61 用 C57112，其余候选按 BOM 注释核验后使用。[厚声规格](https://www.lcsc.com/product-detail/C2989389.html)
+
+逐项核对了 136 个器件的位置、角度、层别及足迹，均与 R3.1 一致。网表的 383 个引脚映射一致，铜线、过孔、焊盘和覆铜形状与 R3.1 相同。沿用 R3.1 的装配包络结果，最小净距为 1.05 mm，C3 与 PS2 为 1.25 mm，C5 与 PS1 为 1.35 mm。嘉立创严格原理图检查和 PCB DRC 均为 0 项。
+
+Gerber 核对了四层铜、闭合板框、445 个金属化孔及四角 4 个非金属化孔，PTH 表包含 374 个过孔。下单前按实际采购数量核对库存、起订量和器件版本。
