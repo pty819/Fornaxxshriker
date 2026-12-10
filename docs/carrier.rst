@@ -1,30 +1,30 @@
-R3.0 双 HA-816 功放载板
+R3.1 双 HA-816 功放载板
 =======================
 
-当前版本 R3.0 是面向双声道 8 Ω 喇叭的四层首板，板框 222 × 130 mm。两块 HA-816 核心板各承担一个声道，ESP32-P4M 负责 USB 音频和板上 DSP。PCB 和原理图已在嘉立创 EDA 专业版通过规则检查，实际模块、线束、供电和带载波形仍需首板验证。
+当前版本 R3.1 是面向双声道 8 Ω 喇叭的四层首板，板框 222 × 130 mm。两块 HA-816 核心板各承担一个声道，ESP32-P4M 负责 USB 音频和板上 DSP。PCB 和原理图已在嘉立创 EDA 专业版通过规则检查，实际模块、线束、供电和带载波形仍需首板验证。R3.1 调整了 14 个器件或备选位，按工程装配包络计算，全板最小边缘净距 1.05 mm。
 
-R3.0 PCB 图
+R3.1 PCB 图
 -----------
 
-两张图均从发布的 R3.0 Gerber 渲染。用图上的按钮缩放，放大后拖动查看焊盘和走线。
+两张图均从发布的 R3.1 Gerber 渲染。用图上的按钮缩放，放大后拖动查看焊盘和走线。
 
-.. figure:: ../hardware/acm8816-carrier-r3.0-pcb-top.png
-   :alt: R3.0 PCB 顶面，左侧电源与 I²C 控制，中间两块 HA-816 的焊盘，右侧两路 LC 与喇叭端子
+.. figure:: ../hardware/acm8816-carrier-r3.1-pcb-top.png
+   :alt: R3.1 PCB 顶面，左侧电源与 I²C 控制，中间两块 HA-816 的焊盘，右侧两路 LC 与喇叭端子
 
    顶面。左上是 24 V 输入和 I²C 的 4 V 偏置，中间是两块 HA-816，右侧是两路 BTL 输出。
 
-.. figure:: ../hardware/acm8816-carrier-r3.0-pcb-bottom.png
-   :alt: 从焊接侧观察 R3.0 PCB 底面，显示底层走线和四角安装孔
+.. figure:: ../hardware/acm8816-carrier-r3.1-pcb-bottom.png
+   :alt: 从焊接侧观察 R3.1 PCB 底面，显示底层走线和四角安装孔
 
    底面。从焊接侧观察，左右位置与顶面镜像对应。
 
 工程和装配资料
 --------------
 
-* :download:`R3.0 制板与采购整包 <../hardware/releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Board-and-Purchase.zip>`。
-* :download:`R3.0 Gerber 与钻孔 ZIP <../hardware/releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Gerber.zip>` 可上传裸板订单。FR-4 四层，222 × 130 mm，名义板厚 1.6 mm，外层铜 1 oz，内层铜 0.5 oz。层序为 GTL、G1 地、G2 PVDD、GBL。
-* :download:`R3.0 可编辑工程 ZIP <../hardware/releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Project.zip>`，解压后打开 ``.eprj3``。
-* :download:`逐位号 BOM <../hardware/acm8816-carrier-r3.0-bom.csv>`、:download:`987 nF 合并采购 <../hardware/releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Purchase-987nF.csv>` 和 :download:`470 nF 合并采购 <../hardware/releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Purchase-470nF.csv>`。470 nF 方案将 C31–C38 留空。
+* :download:`R3.1 制板与采购整包 <../hardware/releases/r3.1/Fornaxxshriker-ACM8816-R3.1-Board-and-Purchase.zip>`。
+* :download:`R3.1 Gerber 与钻孔 ZIP <../hardware/releases/r3.1/Fornaxxshriker-ACM8816-R3.1-Gerber.zip>` 可上传裸板订单。FR-4 四层，222 × 130 mm，名义板厚 1.6 mm，外层铜 1 oz，内层铜 0.5 oz。层序为 GTL、G1 地、G2 PVDD、GBL。
+* :download:`R3.1 可编辑工程 ZIP <../hardware/releases/r3.1/Fornaxxshriker-ACM8816-R3.1-Project.zip>`，解压后打开 ``.eprj3``。
+* :download:`逐位号 BOM <../hardware/acm8816-carrier-r3.1-bom.csv>`、:download:`987 nF 合并采购 <../hardware/releases/r3.1/Fornaxxshriker-ACM8816-R3.1-Purchase-987nF.csv>` 和 :download:`470 nF 合并采购 <../hardware/releases/r3.1/Fornaxxshriker-ACM8816-R3.1-Purchase-470nF.csv>`。470 nF 方案将 C31–C38 留空。
 * `历史版本与验证记录 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware>`_ 见 :doc:`carrier-notes`。
 
 供电和接线
@@ -53,7 +53,7 @@ R3.0 PCB 图
    * - J7 / J8
      - 左、右喇叭端子，各声道的喇叭跨接本声道 P、N 两端。
 
-R3.0 沿用原厂 Demo 的输出结构。每条 BTL 输出腿串联 10 µH，滤波后有 470 nF + 470 nF + 47 nF 对地电容和 10 Ω 串 100 nF 阻尼支路，开关端有 SS58B 钳位。全部输出电容为 MKP。功放高频去耦仍使用 MLCC。
+R3.1 沿用原厂 Demo 的输出结构。每条 BTL 输出腿串联 10 µH，滤波后有 470 nF + 470 nF + 47 nF 对地电容和 10 Ω 串 100 nF 阻尼支路，开关端有 SS58B 钳位。全部输出电容为 MKP。功放高频去耦仍使用 MLCC。
 
 首板上电
 --------

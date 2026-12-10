@@ -1,14 +1,14 @@
 # 双 HA-816／ACM8816 功放载板
 
-**当前版本为 R3.0，待首板上电验证。** 载板为 222 × 130 mm、FR-4 四层、24 V 输入和双 8 Ω BTL 输出。R3.0 采用国产输出 LC、电解与 I²C 开关，精简了 24 V 入口。ESP32-P4M 独立 USB 供电。
+**当前版本为 R3.1，待首板上电验证。** 载板为 222 × 130 mm、FR-4 四层、24 V 输入和双 8 Ω BTL 输出。R3.1 沿用 R3.0 电路与物料，调整 14 个器件或备选位的摆放。按工程装配包络计算，全板最小净距 1.05 mm。ESP32-P4M 独立 USB 供电。
 
 | 文件 | 用途 |
 | --- | --- |
-| [R3.0 制板与采购整包](releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Board-and-Purchase.zip) · [下单说明](releases/r3.0/) | Gerber、可编辑工程和采购资料 |
-| [R3.0 Gerber 与钻孔 ZIP](releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Gerber.zip) · [嘉立创工程](Fornaxxshriker-ACM8816-R3.0/) | 上传 Gerber ZIP 订裸板，打开工程可继续编辑 |
-| [R3.0 PCB 顶面图](acm8816-carrier-r3.0-pcb-top.png) · [底面图](acm8816-carrier-r3.0-pcb-bottom.png) | 从 R3.0 Gerber 渲染，显示焊盘、走线及钻孔 |
-| [逐位号 BOM](acm8816-carrier-r3.0-bom.csv) · [987 nF 采购](releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Purchase-987nF.csv) · [470 nF 采购](releases/r3.0/Fornaxxshriker-ACM8816-R3.0-Purchase-470nF.csv) | 按所选装配数量采购 |
-| [R3.0 选型与电路变更](acm8816-carrier-r3.0-sourcing.md) · [R2.9 LC 仿真](simulation/r2.9/README.md) | 最新改版说明与上一版 LC 对照数据 |
+| [R3.1 制板与采购整包](releases/r3.1/Fornaxxshriker-ACM8816-R3.1-Board-and-Purchase.zip) · [下单说明](releases/r3.1/) | Gerber、可编辑工程和采购资料 |
+| [R3.1 Gerber 与钻孔 ZIP](releases/r3.1/Fornaxxshriker-ACM8816-R3.1-Gerber.zip) · [嘉立创工程](Fornaxxshriker-ACM8816-R3.1/) | 上传 Gerber ZIP 订裸板，打开工程可继续编辑 |
+| [R3.1 PCB 顶面图](acm8816-carrier-r3.1-pcb-top.png) · [底面图](acm8816-carrier-r3.1-pcb-bottom.png) | 从 R3.1 Gerber 渲染，显示焊盘、走线及钻孔 |
+| [逐位号 BOM](acm8816-carrier-r3.1-bom.csv) · [987 nF 采购](releases/r3.1/Fornaxxshriker-ACM8816-R3.1-Purchase-987nF.csv) · [470 nF 采购](releases/r3.1/Fornaxxshriker-ACM8816-R3.1-Purchase-470nF.csv) | 按所选装配数量采购 |
+| [R3.1 间距核对](releases/r3.1/) · [R3.0 选型与电路变更](acm8816-carrier-r3.0-sourcing.md) · [R2.9 LC 仿真](simulation/r2.9/README.md) | 最新改版说明与上一版 LC 对照数据 |
 | [Sphinx 载板文档](../docs/carrier.rst) · [设计历程与经验](../docs/carrier-notes.rst) | 接线、首板验证和版本取舍 |
 
 ## 版本记录
@@ -24,6 +24,7 @@
 | R2.7 | [左侧线束、器件位置和铜箔间距](acm8816-carrier-r2.7.md) · [222 × 112 mm 历史制板包](releases/r2.7/) · [电源与 LC 仿真](simulation/r2.7/README.md) |
 | R2.8 | [Placement V2、222 × 130 mm 与四层布线](acm8816-carrier-r2.8.md) |
 | R2.9 | [国产化工程和装配选型](acm8816-carrier-r2.9.md) · [历史制板包](releases/r2.9/) · [输出 LC 仿真](simulation/r2.9/README.md) |
-| R3.0 | [国产输出 LC、I²C 开关和 24 V 入口精简](acm8816-carrier-r3.0-sourcing.md) |
+| R3.0 | [国产输出 LC、I²C 开关和 24 V 入口精简](acm8816-carrier-r3.0-sourcing.md) · [历史制板包](releases/r3.0/) |
+| R3.1 | [元件间距改版与新版制板包](releases/r3.1/) |
 
 首板应使用同一版本的制板包和装配说明。供应商的 PADS 工程与寄存器配置文件从原渠道获取，仓库保留本项目绘制的工程和核对笔记。
