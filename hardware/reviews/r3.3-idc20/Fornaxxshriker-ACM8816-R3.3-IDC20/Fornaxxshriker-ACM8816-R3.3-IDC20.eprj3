@@ -1,0 +1,90 @@
+{
+  "name": "Fornaxxshriker-ACM8816-R3.3-IDC20",
+  "owner_uuid": "603cb87112287d77",
+  "creator_uuid": "603cb87112287d77",
+  "created_at": "2026-12-09 16:17:01",
+  "updated_at": "2026-12-09 16:17:01",
+  "modifier_uuid": "603cb87112287d77",
+  "content": "Dual HA-816 24 V, 470 nF per leg, 20-pin keyed host interface",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "733c51215b5fc99a": {
+        "uuid": "733c51215b5fc99a",
+        "title": "Carrier",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "c10070c722dfe89d": {
+        "uuid": "c10070c722dfe89d",
+        "name": "Carrier",
+        "board": "733c51215b5fc99a",
+        "source": "",
+        "version": "1796910155079",
+        "updateTime": 1796910155079
+      }
+    },
+    "sheets": {
+      "af057ba2b1dedece": {
+        "uuid": "af057ba2b1dedece",
+        "title": "Carrier R3.3",
+        "schematic_uuid": "c10070c722dfe89d",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796910155079",
+        "updateTime": 1796910155079
+      }
+    },
+    "pcbs": {
+      "a7b31385bd68860d": {
+        "uuid": "a7b31385bd68860d",
+        "title": "Carrier 4L",
+        "board": "733c51215b5fc99a",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797207914075",
+        "updateTime": 1797207914075
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "603cb87112287d77"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

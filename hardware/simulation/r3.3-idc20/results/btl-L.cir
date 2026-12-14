@@ -1,0 +1,55 @@
+R3.3 IDC20 L BTL output, 8R
+VP swP 0 DC 0 AC 0.5 0
+Rt0P swP x0P 0.00194720194
+Lt0P x0P kP 3.16250895n
+Rt1P kP x1P 0.00229353571
+Lt1P x1P inP 3.725n
+Rt2P postP x2P 0.00380829446
+Lt2P x2P capP 5.99187861n
+Rt3P capP x3P 0.00274886636
+Lt3P x3P tapP 4.325n
+Rt4P tapP x4P 0.00828885292
+Lt4P x4P outP 12.6207882n
+Rt5P rcP x5P 0.00477415384
+Lt5P x5P dampP 3.15n
+LP inP dcP 10u
+RdcP dcP postP 10.3m
+LcP capP esrP 20n
+RcP esrP cP 10m
+CP cP 0 470n
+RdP tapP rcP 10
+LdP dampP zP 12n
+ResP zP dP 30m
+CdP dP 0 100n
+VN swN 0 DC 0 AC 0.5 180
+Rt0N swN x0N 0.00194720076
+Lt0N x0N kN 3.16250704n
+Rt1N kN x1N 0.00312240664
+Lt1N x1N inN 5.07119408n
+Rt2N postN x2N 0.00350554061
+Lt2N x2N capN 5.51553301n
+Rt3N capN x3N 0.00274886636
+Lt3N x3N tapN 4.325n
+Rt4N tapN x4N 0.00682610769
+Lt4N x4N outN 10.3935804n
+Rt5N rcN x5N 0.00454681318
+Lt5N x5N dampN 3n
+LN inN dcN 10u
+RdcN dcN postN 10.3m
+LcN capN esrN 20n
+RcN esrN cN 10m
+CN cN 0 470n
+RdN tapN rcN 10
+LdN dampN zN 12n
+ResN zN dN 30m
+CdN dN 0 100n
+Rload outP outN 8
+.control
+set wr_singlescale
+set wr_vecnames
+ac dec 480 20 2Meg
+let gain = db(v(outP,outN))
+wrdata wave.dat gain
+quit
+.endc
+.end
