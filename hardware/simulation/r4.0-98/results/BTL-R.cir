@@ -1,0 +1,54 @@
+R4.0 98 mm R, 470 nF, 8 ohms BTL, tone=0 Hz
+Rt0 swP m0 0.00445199272951
+Lt0 m0 inP 7.15893577751n
+Rt1 postP m1 0.0039779521761
+Lt1 m1 capP 5.65312229203n
+Rt2 postP m2 0.0102652463759
+Lt2 m2 outP 15.6300880144n
+Rt3 capP m3 0.00617457873507
+Lt3 m3 tapP 5.3275440072n
+Rt4 rcP m4 0.00341811373548
+Lt4 m4 dampP 2.94921356237n
+Rt5 swN m5 0.00396495393289
+Lt5 m5 inN 6.39264068712n
+Rt6 postN m6 0.0041528348328
+Lt6 m6 capN 5.90165042945n
+Rt7 postN m7 0.00392611318695
+Lt7 m7 outN 5.97798556597n
+Rt8 capN m8 0.00352327591736
+Lt8 m8 tapN 3.03994949366n
+Rt9 rcN m9 0.00574286899943
+Lt9 m9 dampN 4.95505663379n
+VP swP 0 DC 0 AC 0.5 0
+LP inP dcP 10u
+RdcP dcP postP 10.3m
+LcP capP esrP 20n
+RcP esrP cP 10m
+CP cP 0 470n
+RdP tapP rcP 10
+LdP dampP zP 12n
+ResP zP dP 30m
+CdP dP 0 100n
+VN swN 0 DC 0 AC 0.5 180
+LN inN dcN 10u
+RdcN dcN postN 10.3m
+LcN capN esrN 20n
+RcN esrN cN 10m
+CN cN 0 470n
+RdN tapN rcN 10
+LdN dampN zN 12n
+ResN zN dN 30m
+CdN dN 0 100n
+Rload outP outN 8
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=13
+ac dec 1000 20 2Meg
+let h=v(outP,outN)
+let gain=db(h)
+let phase=180/pi*cph(h)
+wrdata wave.dat gain phase
+quit
+.endc
+.end

@@ -1,6 +1,20 @@
 载板研发演变
 ============
 
+R4.0 从模块转向双裸芯片
+----------------------------
+
+为了减少对 HA-816 模块供货的依赖，U1、U2 改为 ACM8816QFR。ESP32-P4M 与 J9 线束保留。以下三版均为评审工程，未发布生产文件。
+
+* `175 mm 初版 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware/reviews/r4.0-native>`_ 将模块内部的自举、稳压旁路和温度检测引出到主板。QFN48 底部金属区仅画出机械轮廓。
+* `100 mm 版 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware/reviews/r4.0-100>`_ 将两个喇叭端子移到上、下板边，四颗插件电感和八颗薄膜电容留在右侧。
+* :doc:`98 mm 版 <native-amp>` 将 J8 旁的 C55 竖放，将四颗 2512 阻尼电阻横排进薄膜电容之间。右侧元件边界内收 5.70 mm，板面积减少 3.96%，安装孔距从 94 mm 改为 92 mm。C15、C26 与孔壁最近约 1.66 mm，需试装螺钉和垫圈。
+
+.. figure:: ../hardware/reviews/r4.0-98/lc.png
+   :alt: 两版 LC 输出区对照
+
+   左侧为 100 mm 版，右侧为 98 mm 版。橙色标出 R17、R18、R27、R28 与 C55，虚线为默认空焊位。
+
 R3.3 IDC20 方形载板
 --------------------
 

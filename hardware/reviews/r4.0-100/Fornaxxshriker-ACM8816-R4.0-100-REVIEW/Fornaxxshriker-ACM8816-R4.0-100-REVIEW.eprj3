@@ -1,0 +1,90 @@
+{
+  "name": "Fornaxxshriker-ACM8816-R4.0-100-REVIEW",
+  "owner_uuid": "603cb87112287d77",
+  "creator_uuid": "603cb87112287d77",
+  "created_at": "2026-12-09 16:17:01",
+  "updated_at": "2026-12-09 16:17:01",
+  "modifier_uuid": "603cb87112287d77",
+  "content": "100 x 100 mm 4L / 2 x ACM8816 / Engineering review, EP copper pending - DO NOT FAB",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "d30f1a7c6f751dc4": {
+        "uuid": "d30f1a7c6f751dc4",
+        "title": "Carrier",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "cddc66ef86d10841": {
+        "uuid": "cddc66ef86d10841",
+        "name": "Carrier",
+        "board": "d30f1a7c6f751dc4",
+        "source": "",
+        "version": "1796910155079",
+        "updateTime": 1796910155079
+      }
+    },
+    "sheets": {
+      "1ae79fa3ec5175e0": {
+        "uuid": "1ae79fa3ec5175e0",
+        "title": "Carrier R4.0",
+        "schematic_uuid": "cddc66ef86d10841",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796910155079",
+        "updateTime": 1796910155079
+      }
+    },
+    "pcbs": {
+      "abb0866041fedc0f": {
+        "uuid": "abb0866041fedc0f",
+        "title": "Carrier 4L",
+        "board": "d30f1a7c6f751dc4",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797249315863",
+        "updateTime": 1797249315863
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "603cb87112287d77"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

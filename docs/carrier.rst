@@ -1,6 +1,8 @@
 R3.3 IDC20 双 HA-816 功放载板
 ===============================
 
+本页文件仅适用于两块 HA-816 模块。直接焊接 ACM8816 芯片的 98 mm 工程见 :doc:`native-amp`。
+
 R3.3 IDC20 为 175 × 175 mm 四层试装板。24 V 输入，两块 HA-816 各驱动一只 8 Ω 喇叭，ESP32-P4M 由 USB 独立供电。J9 合并音频、控制、状态和 ESP 侧逻辑电源，采用 20 针简牛座。已下单的 222 × 130 mm 旧板请使用 `R3.2 归档 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware/releases/r3.2>`_ 的制板资料及下方旧版接线说明。
 
 工程与制板
