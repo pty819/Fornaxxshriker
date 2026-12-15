@@ -15,4 +15,4 @@ Gerber 由嘉立创 EDA 专业版从 R2.9 工程导出，含板框、四层铜�
 - 焊接时使用 [987 nF 位号 BOM](../../acm8816-carrier-r2.9-bom.csv) 和 [装配图](../../acm8816-carrier-r2.8-assembly.png)。如选择对照方案，使用 [470 nF 位号 BOM](../../acm8816-carrier-r2.9-bom-470nf.csv)，C31–C38 留空。两种装配均保留输出 RC 支路与钳位。
 - `DNP` 位留空。露铜测试点和裸板上的安装孔已包含在制板数据里。连接器配套线端、机壳安装紧固件按实物采购。
 
-[完整制板与采购包](Fornaxxshriker-ACM8816-R2.9-Board-and-Purchase.zip) 内有可直接上传的 Gerber ZIP、可编辑工程 ZIP、两份位号 BOM、合并采购清单和装配图。首板接线与上电见 [载板文档](../../../docs/carrier.rst)。
+[完整制板与采购包](Fornaxxshriker-ACM8816-R2.9-Board-and-Purchase.zip) 内有可直接上传的 Gerber ZIP、可编辑工程 ZIP、两份位号 BOM、合并采购清单和装配图。首板接线与上电见 [R3.3 载板说明](../r3.3-idc20/README.md)。

@@ -12,7 +12,7 @@
 
 98 × 98 mm，四层，24 V 同源供电，双 8 Ω BTL。**仅用于工程验证，尚未实板通电。** 制板只上传 Gerber ZIP。钢网已剔除空焊位和测试点，SMT 前按实物确认芯片方向与坐标。双 HA-816 模块请使用下方 R3.3 文件。
 
-[完整硬件包](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Full.zip) · [Gerber](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Gerber.zip) · [BOM](reviews/r4.2-98/R4.2-BOM.csv) · [工程与装配](reviews/r4.2-98/) · [固件构建](reviews/r4.2-98/firmware.md) · [在线图纸](https://pty819.github.io/Fornaxxshriker/native-amp-r42.html)
+[完整硬件包](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Full.zip) · [Gerber](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Gerber.zip) · [BOM](reviews/r4.2-98/R4.2-BOM.csv) · [工程与装配](reviews/r4.2-98/) · [固件构建](reviews/r4.2-98/firmware.md)
 
 ![R4.2 元件面与焊接面](reviews/r4.2-98/preview.png)
 
@@ -25,7 +25,7 @@
 | [制板与采购整包](releases/r3.3-idc20/Fornaxxshriker-ACM8816-R3.3-IDC20-Board-and-Purchase.zip) · [装配说明](releases/r3.3-idc20/) | 下载后解压，内含工程、Gerber、清单及接线图 |
 | [Gerber ZIP](releases/r3.3-idc20/Fornaxxshriker-ACM8816-R3.3-IDC20-Gerber.zip) · [嘉立创工程](reviews/r3.3-idc20/Fornaxxshriker-ACM8816-R3.3-IDC20/) | 裸板制板数据和可编辑源文件 |
 | [合并采购表](reviews/r3.3-idc20/R3.3-IDC20-BOM.csv) · [逐位号表](releases/r3.3-idc20/Fornaxxshriker-ACM8816-R3.3-IDC20-References.csv) | 26 行采购明细、107 个位号的装配状态 |
-| [J9 接线与原理图说明](https://pty819.github.io/Fornaxxshriker/carrier.html) · [设计历程](../docs/carrier-notes.rst) | 新版 20 针线束定义和历史版本 |
+| [J9 线束图](reviews/r3.3-idc20/ESP32-harness.html) | 20 针线束定义 |
 | [输出级仿真](simulation/r3.3-idc20/) | PCB 走线提取、8 Ω 频响及阻尼功耗 |
 
 ![R3.3 IDC20 顶层与底层](reviews/r3.3-idc20/overview.png)
