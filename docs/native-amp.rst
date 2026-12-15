@@ -1,64 +1,65 @@
-R4.0 双 ACM8816 原生功放板
+R4.2 双 ACM8816 原生功放板
 ================================
 
-.. warning::
+.. important::
 
-   **98 × 98 mm 四层工程仅供评审，暂缓制板、贴装与采购。** U1、U2 底部异形金属区目前只有机械轮廓。现有 DRC 无法验证尚未画出的焊盘。本版不提供 Gerber。使用 HA-816 模块时请转到 :doc:`carrier`。
+   **EVT 首板验证版。** 98 × 98 mm 四层 PCB，24 V 输入，每声道接独立 8 Ω BTL 负载。尚未完成板厂 DFM、贴装、实板上电与 EMC 验证。请先做少量样板。HA-816 模块请用 :doc:`carrier`，旧版静音逻辑与本版不兼容。
 
-本版直接搭载两颗 ACM8816，保留 24 V 主电源、12 V 和 3.3 V 两路降压。ESP32-P4M 由 USB 供电，经 J9 送入 I²S 和控制信号。每个声道驱动独立的 8 Ω BTL 负载，喇叭负端不可接地。
-
-工程与装配
-----------
-
-* :download:`下载 98 mm 完整评审包 <../hardware/reviews/r4.0-98/Fornaxxshriker-ACM8816-R4.0-98-REVIEW.zip>`。解压后打开 ``review.html`` 查看 48 脚对照表。编辑工程请从子目录打开 ``.eprj3``。
-* :download:`1∶1 装配图 <../hardware/reviews/r4.0-98/assembly.svg>` 与 :download:`J9 线束图 <../hardware/reviews/r4.0-98/ESP32-harness.html>`。打印时按实际大小输出并核对 50 mm 标尺。
-* :download:`候选 BOM CSV <../hardware/reviews/r4.0-98/R4.0-98-BOM-review.csv>` 与 `GitHub 待核清单 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware/reviews/r4.0-98>`_。历史尺寸见 :doc:`carrier-notes`。
-
-.. figure:: ../hardware/reviews/r4.0-98/preview.png
-   :alt: 98 mm 版正面和底面走线，右图从焊接侧观察
-
-   元件面朝上，J9 在左。上边 J1 从左到右为 GND、+24 V，J7 为 L−、L+。下边 J8 为 R+、R−。四个 Ø3.2 mm 安装孔的中心距为 92 × 92 mm。
-
-原理图和 PCB 重开后通过嘉立创 DRC，129 个位号和 434 个引脚映射一致。当前器件包络最小间距 1.52 mm，同层异网显式走线铜边最小间距约 0.275 mm。该线距统计不含焊盘、过孔和铺铜。第 2 层为地，第 3 层有 24 V 电源铜面、控制线和部分 3.3 V 支路。三个 I²S 信号及 12 V 走外层。
-
-制板前还缺什么
+工程与制板下载
 --------------
 
-以 `ACM8816 Datasheet V0.1 <https://www.ftelectronic.com/en/Public/Upload/news/20250316/67d6b073eaddc.pdf>`_ 为依据。优先向原厂索取与实物修订一致的裸芯片 EVB 工程、BOM 和勘误。现有 HA-816 资料只说明模块外部接口。
+* **裸板打样** 只上传 :download:`R4.2 Gerber ZIP <../hardware/reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Gerber.zip>`。建议 FR-4、1.6 mm、外铜 1 oz、内铜 0.5 oz、普通通孔盖油、沉金。层序为 GTL、G1 地、G2 主电源及少量控制线、GBL。
+* **贴装** 使用 :download:`BOM <../hardware/reviews/r4.2-98/R4.2-BOM.csv>`、:download:`CPL 坐标 <../hardware/reviews/r4.2-98/R4.2-CPL.csv>`、:download:`逐位号装配状态 <../hardware/reviews/r4.2-98/R4.2-references.csv>` 和 :download:`专用钢网 <../hardware/reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Stencil.zip>`。已剔除空焊位与测试点，保留 341 个锡膏图元。贴片厂须按料带核实方向和旋转角。
+* **设计资料** 包括 :download:`完整硬件包 <../hardware/reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Full.zip>`、:download:`嘉立创工程 <../hardware/reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Project.zip>`、:download:`1∶1 装配图 <../hardware/reviews/r4.2-98/assembly.svg>` 和 :download:`J9 接线图 <../hardware/reviews/r4.2-98/ESP32-harness.html>`。解压完整包后打开 ``review.html`` 可查看每个芯片引脚的网络。历史版见 :doc:`carrier-notes`。
 
-.. list-table::
-   :header-rows: 1
-   :widths: 22 40 38
+.. figure:: ../hardware/reviews/r4.2-98/preview.png
+   :alt: R4.2 功放板顶层和底层走线
 
-   * - 项目
-     - 现有资料
-     - 定版条件
-   * - QFN48 底部金属区
-     - 第 2、43 页给出外形和底视尺寸。带切角的大矩形没有明确网络标注。
-     - 确认每块金属区的电位、焊盘、阻焊、钢网和散热孔设计。不能把所有裸露金属连成地。
-   * - 6 颗稳压输出旁路电容
-     - 第 15、22 页说明用途，未给有效容量和 ESR。C102/C202 接 DIG，C103/C203 接 AVDD，C104/C204 接 GVDD。
-     - 分别确认所需有效容量、偏压和 ESR。第 15 页的 470 nF 是自举电容规格。
-   * - RT100、RT200
-     - 第 6、17 页分别给出 1.20 V 和 1.68 V 外部过温关断阈值。第 36 页选择的是预警阈值。
-     - 确认 NTC 的 R25、B 值、检测方向、分压电源和实际阈值。
-   * - 状态与控制
-     - 第 2–3、22、29、37 页的 GPIO1/2 描述不一致。第 22 页标 MUTEZ，模块参考资料写高有效。
-     - 确认裸芯片静音极性和寄存器映射。固件须明确配置并回读状态功能，验证故障联锁。
+   元件面朝上，J9 在左。上边 J1 从左到右为 GND、+24 V，J7 为 L−、L+。下边 J8 为 R+、R−。安装孔中心距 92 × 92 mm。
 
-.. figure:: ../hardware/reviews/r4.0-98/detail.png
-   :alt: U1 的扇出、自举和电源走线，中心裸露金属区待定
+封装与布线
+----------
 
-   左声道局部。自举电容分别跨接 BSTP 与 OUTP、BSTN 与 OUTN。中心区域待原厂确认后补铜。
+依据 ACM8816 V1.1 和裸芯片 Demo，独立 0 号焊盘接模拟地，另外三组金属区分别接 OUTP、PGND 和 OUTN。模拟与功率回流分别就近接入同一连续地层。未装外部 NTC，12 脚就近接模拟地。每片芯片 1、13、15 脚的稳压旁路分别使用 1、1、10 µF。**C100、C101、C200、C201 的自举电容用 4.7 µF，C13、C14、C23、C24 的滤波电容用 470 nF。**
 
-完成封装后要重新铺铜、比对网表和 DRC，再检查钻孔、钢网与散热回路。首板需验证独立供电的上电与掉电、I²C 上拉和双地址、左右声道选择、静音及故障联锁。先用 8 Ω 假负载作差分测量，再验证真实扬声器、温升和电磁兼容性。
+.. figure:: ../hardware/reviews/r4.2-98/QFN48.png
+   :alt: 芯片底部焊盘分区和六窗钢网
+
+   0 号热焊盘每片开六个 1.20 × 1.08 mm 窗口，覆盖约 69.4%。地过孔位于锡膏窗口外。首件建议用 X 光检查。
+
+.. figure:: ../hardware/reviews/r4.2-98/detail.png
+   :alt: 左声道自举和功率级局部走线
+
+   自举回路改为顶层直连，U8 至 C48 的供电路径不再换层。
+
+.. figure:: ../hardware/reviews/r4.2-98/return.png
+   :alt: 左侧时钟信号与内层走线的投影核查
+
+   底层 I²S 与第三层控制线的直接投影交叉已消除。仍需实测两片芯片接收端的时钟、数据、过冲与串扰。
+
+嘉立创重开后原理图、PCB 的 DRC 均为零。119 个位号、416 个逻辑引脚映射一致，Gerber 四层铜与钻孔的独立连通性检查未见开路、短路。元件包络最小间距为 1.52 mm，同层异网显式走线铜边最小间距为 0.265 mm，不含焊盘、过孔和铺铜。
+
+固件与首板验收
+--------------
+
+默认 USB 固件不控制功放。按 :doc:`build` 准备 ESP-IDF 5.5.5，另从原厂取得左右配置表，使用独立构建目录。原厂工程和寄存器表均未公开。
+
+.. code-block:: sh
+
+   idf.py -B build/r42 -D SDKCONFIG="$PWD/build/r42/sdkconfig" \
+     -D ACM8816_R42_LEFT="/path/to/ACM8816_80-L_db.c" \
+     -D ACM8816_R42_RIGHT="/path/to/ACM8816_82-R_db.c" build
+
+* J9 第 12、17 芯 MUTE **高有效**，第 13、18 芯 PDN_N 低有效。左右地址为 0x40、0x41。芯片 6 脚 WARN、7 脚 FAULT 均低有效。专用固件配置并回读 GPIO 角色和音频格式。通信或硬件故障锁定关断，检查原因后再复位。详见 `构建和接线说明 <https://github.com/pty819/Fornaxxshriker/blob/main/hardware/reviews/r4.2-98/firmware.md>`_。
+* 首板先检查焊接和短路。保持关断、静音，在限流条件下确认供电，确保 24 V 已稳定后再启动专用固件。AVCC 与 PVDD 共用 24 V，区别于原厂 Demo 的独立 12 V。实测启动浪涌、17 脚纹波、温升及掉电反灌。
+* 核实双地址、左右声道与故障响应，再从低电平和 8 Ω 假负载开始差分测量。喇叭两端必须浮地。测试动态切换、失真和持续输出后再验证实际扬声器与 EMI。
 
 470 nF 输出级仿真
 ------------------
 
 只计算本页的 98 mm 版本。每腿 10 µH、470 nF，另有 10 Ω 串 100 nF 的阻尼支路。以实际 PCB 走线估算串联电阻和电感，用 ngspice 对 8 Ω 纯电阻负载作差模扫描。结果仅覆盖无源输出网络。
 
-.. figure:: ../hardware/simulation/r4.0-98/results/response.png
+.. figure:: ../hardware/reviews/r4.2-98/simulation/results/response.png
    :alt: 左右声道的音频与超声电压增益曲线
 
    20 kHz 相对 1 kHz 抬升约 0.32 dB。标称器件下，音频带内左右声道差约 0.006 dB，未计器件公差和真实阻抗。
@@ -87,20 +88,20 @@ R4.0 双 ACM8816 原生功放板
 
 用 24 V 理想桥、480 kHz BD PWM、相同调制幅度模拟 10 W 目标。1 kHz 时两声道基波分别为 9.88 W、9.89 W，20 kHz 时为 10.59 W、10.60 W。10 W 在此是输入参考值，未实现功率限制。四颗电感中最大峰值约 2.15 A，单颗阻尼电阻最高平均功耗约 36.53 mW。实际功率上限和耐脉冲能力仍要复核。
 
-.. figure:: ../hardware/simulation/r4.0-98/results/field.png
+.. figure:: ../hardware/reviews/r4.2-98/simulation/results/field.png
    :alt: 1 kHz 时底面喇叭输出走线在板下 5 mm 的局部磁场贡献
 
    单独激励一个声道时，在底铜下方 5 mm 处，两路底层喇叭走线的局部贡献峰值分别约 40.7 和 40.5 µT RMS。未计电感磁芯、其余回流、外部线束、开关谐波与机壳，不能用来判定整机 EMI。
 
-:download:`完整扫频 CSV <../hardware/simulation/r4.0-98/results/sweep.csv>` · :download:`瞬态统计 <../hardware/simulation/r4.0-98/results/pwm.csv>` · :download:`磁场统计 <../hardware/simulation/r4.0-98/results/field.csv>` · `模型参数、左右网表和重跑脚本 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware/simulation/r4.0-98>`_
+:download:`完整扫频 CSV <../hardware/reviews/r4.2-98/simulation/results/sweep.csv>` · :download:`瞬态统计 <../hardware/reviews/r4.2-98/simulation/results/pwm.csv>` · :download:`磁场统计 <../hardware/reviews/r4.2-98/simulation/results/field.csv>` · `模型参数、左右网表和重跑脚本 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware/reviews/r4.2-98/simulation>`_
 
-候选装配清单
+单板装配清单
 ------------
 
-108 个拟装位置中含 6 颗稳压旁路和 2 颗热敏电阻待核。自举电容与 2512 耐脉冲电阻还需落实具体型号。D1、C8、R2、C53–C58、R63、R64、R67、R68 共 13 位默认空焊，另有 8 个测试点。下表仅列拟装位。
+99 个拟装位包括 78 个贴片位、20 个插件位和 J10 机壳连接点。另有 13 个默认空焊位和 7 个测试点。R17、R18、R27、R28 为耐脉冲电阻，采购前复核脉冲曲线和散热。
 
 .. csv-table::
-   :file: ../hardware/reviews/r4.0-98/R4.0-98-BOM-review.csv
+   :file: ../hardware/reviews/r4.2-98/R4.2-BOM.csv
    :encoding: utf-8-sig
    :header-rows: 1
    :widths: 19 7 27 15 12 20

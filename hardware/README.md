@@ -1,12 +1,12 @@
 # Fornaxxshriker 功放硬件
 
-## R4.0 双 ACM8816 裸芯片评审板
+## R4.2 双 ACM8816 裸芯片首板
 
-**当前版本为 98 × 98 mm，暂缓制板和采购。** 底部焊盘连接、六颗 VREG 旁路电容、两颗 NTC 和控制极性仍待确认。R3.3 的制板资料仅适用于模块版。
+98 × 98 mm，四层，24 V 同源供电，双 8 Ω BTL。**仅用于工程验证，尚未实板通电。** 制板只上传 Gerber ZIP。钢网已剔除空焊位和测试点，SMT 前按实物确认芯片方向与坐标。双 HA-816 模块请使用下方 R3.3 文件。
 
-[工程与待核清单](reviews/r4.0-98/) · [评审 ZIP](reviews/r4.0-98/Fornaxxshriker-ACM8816-R4.0-98-REVIEW.zip) · [候选 BOM](reviews/r4.0-98/R4.0-98-BOM-review.csv) · [470 nF 输出仿真](simulation/r4.0-98/) · [在线评审](https://pty819.github.io/Fornaxxshriker/native-amp.html)
+[完整硬件包](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Full.zip) · [Gerber](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Gerber.zip) · [BOM](reviews/r4.2-98/R4.2-BOM.csv) · [工程与装配](reviews/r4.2-98/) · [固件构建](reviews/r4.2-98/firmware.md) · [在线图纸](https://pty819.github.io/Fornaxxshriker/native-amp.html)
 
-![R4.0 原生版顶层与底层](reviews/r4.0-98/preview.png)
+![R4.2 元件面与焊接面](reviews/r4.2-98/preview.png)
 
 ## R3.3 双 HA-816 模块载板
 
@@ -39,6 +39,7 @@
 | R3.1 | [元件间距改版与制板包](releases/r3.1/) |
 | R3.2 | [222 × 130 mm 首板、四组线束接口及原采购资料](releases/r3.2/) |
 | R3.3 IDC20 | [方形四层板、20 针线束和单颗 470 nF 输出](releases/r3.3-idc20/) |
-| R4.0 原生版 | [175 mm 初版](reviews/r4.0-native/) → [100 mm 试排](reviews/r4.0-100/) → [98 mm 当前评审版](reviews/r4.0-98/) |
+| R4.0 原生版 | [175 mm 初版](reviews/r4.0-native/) → [100 mm 试排](reviews/r4.0-100/) → [98 mm 历史评审版](reviews/r4.0-98/) |
+| R4.2 EVT | [原厂封装适配、单 Buck 及高有效静音](reviews/r4.2-98/) · [仿真](reviews/r4.2-98/simulation/) |
 
 首板应使用同一版本的制板包和装配说明。供应商的 PADS 工程与寄存器配置文件从原渠道获取，仓库保留本项目绘制的工程和核对笔记。

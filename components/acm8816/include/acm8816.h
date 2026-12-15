@@ -35,6 +35,8 @@ typedef enum {
     ACM8816_BUS_ERROR,
     ACM8816_WRONG_DEVICE,
     ACM8816_FAULT_ACTIVE,
+    ACM8816_GPIO_MISMATCH,
+    ACM8816_FORMAT_MISMATCH,
 } acm8816_result_t;
 
 typedef struct {
@@ -47,12 +49,20 @@ typedef struct {
     acm8816_io_t io;
     uint8_t address[ACM8816_CHANNELS];
     bool configured;
+    bool r42_gpio;
 } acm8816_pair_t;
 
 // Call functions from one task, or serialize them externally. Supplies and PDN
 // must already be ready for I2C. A new pair may be zero initialized.
 acm8816_result_t acm8816_start_muted(acm8816_pair_t *pair, const acm8816_io_t *io,
                                     const acm8816_profile_t profiles[ACM8816_CHANNELS]);
+// R4.2 only. J9 pins 12 and 17 are active-high MUTE. Profiles must be
+// ordered left (0x40), right (0x41). No assumptions about GPIO reset values.
+acm8816_result_t acm8816_start_r42_muted(acm8816_pair_t *pair, const acm8816_io_t *io,
+                                        const acm8816_profile_t profiles[ACM8816_CHANNELS]);
+// Apply the host format with both outputs held muted. On I2C or readback
+// failure, reinitialize the pair before attempting playback again.
+acm8816_result_t acm8816_r42_format(acm8816_pair_t *pair, uint32_t rate, uint8_t bits);
 // Unmuting requires valid input clocks and no reported fault on either chip.
 acm8816_result_t acm8816_set_muted(acm8816_pair_t *pair, bool muted);
 // Poll with steady input clocks. On fault or read failure the controller inhibits

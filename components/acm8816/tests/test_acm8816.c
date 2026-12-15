@@ -17,6 +17,7 @@ typedef struct {
     bool inhibited;
     bool bus_down;
     bool fault_on_right_play;
+    uint8_t stuck_reg;
 } mock_bus_t;
 
 static int channel_for_address(uint8_t address)
@@ -47,7 +48,9 @@ static bool mock_write(void *context, uint8_t address, uint8_t reg, uint8_t valu
     } else {
         assert(bus->inhibited);
         const uint8_t page = bus->pages[channel];
-        bus->registers[channel][page][reg] = value;
+        if (page != 0 || bus->stuck_reg != reg) {
+            bus->registers[channel][page][reg] = value;
+        }
         if (bus->fault_on_right_play && channel == ACM8816_RIGHT && page == 0 &&
                 reg == STATE && value == 3) {
             bus->registers[channel][0][FAULT1] = 1;
@@ -193,6 +196,71 @@ int main(void)
     unsafe[ACM8816_RIGHT] = unsafe[ACM8816_LEFT];
     assert(acm8816_start_muted(&pair, &io, unsafe) == ACM8816_INVALID_ARGUMENT);
     assert(bus.inhibited && bus.operations == 0);
+
+    reset_bus(&bus);
+    for (unsigned ch = 0; ch < ACM8816_CHANNELS; ch++) {
+        bus.registers[ch][0][0x0b] = 0x2b;
+        bus.registers[ch][0][0x24] = 0x40;
+    }
+    assert(acm8816_start_r42_muted(&pair, &io, profiles) == ACM8816_OK);
+    assert(bus.inhibited && bus.inhibit_releases == 0);
+    for (unsigned ch = 0; ch < ACM8816_CHANNELS; ch++) {
+        assert(bus.registers[ch][0][0x0b] == 0x28);
+        assert(bus.registers[ch][0][0x23] == 0x2b);
+        assert(bus.registers[ch][0][0x24] == 0x45);
+    }
+    const size_t r42_start = bus.operations;
+    assert(acm8816_r42_format(&pair, 48000, 24) == ACM8816_OK);
+    const size_t r42_ready = bus.operations;
+    assert(acm8816_set_muted(&pair, false) == ACM8816_OK && !bus.inhibited);
+    const size_t r42_total = bus.operations;
+    bus.registers[ACM8816_LEFT][0][0x0b] = 0x2b;
+    assert(acm8816_set_muted(&pair, false) == ACM8816_GPIO_MISMATCH);
+    assert(bus.inhibited && !pair.configured);
+    const uint8_t role_regs[] = {0x0b, 0x23, 0x24};
+    for (size_t i = 0; i < sizeof(role_regs); ++i) {
+        reset_bus(&bus);
+        bus.stuck_reg = role_regs[i];
+        assert(acm8816_start_r42_muted(&pair, &io, profiles) == ACM8816_GPIO_MISMATCH);
+        assert(bus.inhibited && !pair.configured);
+    }
+    for (size_t op = 1; op <= r42_total; ++op) {
+        reset_bus(&bus);
+        bus.fail_at = op;
+        acm8816_result_t status = acm8816_start_r42_muted(&pair, &io, profiles);
+        if (op > r42_start) {
+            assert(status == ACM8816_OK);
+            status = acm8816_r42_format(&pair, 48000, 24);
+        }
+        if (op > r42_ready) {
+            assert(status == ACM8816_OK);
+            status = acm8816_set_muted(&pair, false);
+        }
+        assert(status == ACM8816_BUS_ERROR && bus.inhibited && bus.inhibit_releases == 0);
+    }
+    reset_bus(&bus);
+    assert(acm8816_start_r42_muted(&pair, &io, profiles) == ACM8816_OK);
+    const uint32_t rates[] = {44100, 48000, 88200, 96000};
+    const uint8_t widths[] = {16, 24, 32};
+    const uint8_t expected_fmt[] = {0, 2, 3};
+    for (size_t r = 0; r < 4; r++) {
+        for (size_t b = 0; b < 3; b++) {
+            assert(acm8816_r42_format(&pair, rates[r], widths[b]) == ACM8816_OK);
+            assert(bus.inhibited);
+            for (int ch = 0; ch < 2; ch++) {
+                assert(bus.registers[ch][0][7] == ((r % 2 ? 0 : 0xc0) | expected_fmt[b]));
+                assert(bus.registers[ch][0][8] == 0);
+            }
+        }
+    }
+    bus.stuck_reg = 7;
+    assert(acm8816_r42_format(&pair, 44100, 16) == ACM8816_FORMAT_MISMATCH);
+    assert(!pair.configured && bus.inhibited);
+    reset_bus(&bus);
+    acm8816_profile_t reversed[] = {profiles[1], profiles[0]};
+    assert(acm8816_start_r42_muted(&pair, &io, reversed) == ACM8816_INVALID_ARGUMENT);
+    assert(bus.inhibited && !pair.configured);
+    printf("PASS: R4.2 GPIO roles, active inhibit, reversed addresses and %zu I2C failures\n", r42_total);
 
     printf("PASS: stereo configuration, mute/unmute, fault handling, and %zu injected I2C failures (%zu start, %zu unmute)\n",
            start_operations + unmute_operations, start_operations, unmute_operations);

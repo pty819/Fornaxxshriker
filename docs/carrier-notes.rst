@@ -1,6 +1,13 @@
 载板研发演变
 ============
 
+R4.2 首板验证
+--------------
+
+R4.1 取消独立 12 V 降压，改用受保护的 24 V 同时供 PVDD 和 AVCC。R4.1B 将电源监控和联锁逻辑移至 J9 上方。两版都保留 98 mm 方板和 470 nF 输出滤波。
+
+:doc:`R4.2 <native-amp>` 依据 ACM8816 V1.1 和原厂裸芯片示例补全底部金属区、六颗稳压输出电容与静音极性。未用 NTC 输入改接模拟地，取消四个空焊偏置位。自举电容从 470 nF 改为 4.7 µF，输出滤波电容仍为 470 nF。两者不可混装。
+
 R4.0 从模块转向双裸芯片
 ----------------------------
 
@@ -8,7 +15,7 @@ R4.0 从模块转向双裸芯片
 
 * `175 mm 初版 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware/reviews/r4.0-native>`_ 将模块内部的自举、稳压旁路和温度检测引出到主板。QFN48 底部金属区仅画出机械轮廓。
 * `100 mm 版 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware/reviews/r4.0-100>`_ 将两个喇叭端子移到上、下板边，四颗插件电感和八颗薄膜电容留在右侧。
-* :doc:`98 mm 版 <native-amp>` 将 J8 旁的 C55 竖放，将四颗 2512 阻尼电阻横排进薄膜电容之间。右侧元件边界内收 5.70 mm，板面积减少 3.96%，安装孔距从 94 mm 改为 92 mm。C15、C26 与孔壁最近约 1.66 mm，需试装螺钉和垫圈。
+* `98 mm 评审版 <https://github.com/pty819/Fornaxxshriker/tree/main/hardware/reviews/r4.0-98>`_ 将 J8 旁的 C55 竖放，将四颗 2512 阻尼电阻横排进薄膜电容之间。右侧元件边界内收 5.70 mm，板面积减少 3.96%，安装孔距从 94 mm 改为 92 mm。C15、C26 与孔壁最近约 1.66 mm，需试装螺钉和垫圈。
 
 .. figure:: ../hardware/reviews/r4.0-98/lc.png
    :alt: 两版 LC 输出区对照

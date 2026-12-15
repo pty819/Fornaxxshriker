@@ -9,6 +9,7 @@
 #include <string.h>
 
 #include "audio_dsp.h"
+#include "amp_r42.h"
 #include "profile_usb.h"
 #include "driver/gpio.h"
 #include "driver/i2s_std.h"
@@ -22,7 +23,7 @@
 
 static const char *TAG = "usb2iis";
 enum { DMA_FRAMES = 96, DMA_BUFFERS = 6 };
-// ACM8816 datasheet §8.3.4 specifies at least 10 ms without LRCLK.
+// ACM8816 datasheet V1.1 §9.3.4 specifies at least 10 ms without LRCLK.
 enum { ACM8816_LRCLK_HALT_MS = 10 };
 static i2s_chan_handle_t tx;
 static bool tx_enabled;
@@ -58,6 +59,7 @@ static void i2s_driver_init(void)
 
 static esp_err_t stop_playback_for_format_change(void)
 {
+    amp_r42_hold();
     // Drain the old PCM with one DMA ring of silence plus one descriptor that can play.
     const size_t frame_bytes = playback_bits == 16 ? 4 : 8;
     const size_t silence_bytes = DMA_FRAMES * (DMA_BUFFERS + 1) * frame_bytes;
@@ -119,6 +121,7 @@ static esp_err_t reset_playback_format(uint32_t rate, uint8_t bits, void *arg)
 
     tx_enabled = true;
     playback_bits = bits;
+    amp_r42_format(rate, bits);
     audio_dsp_set_rate(rate);
     ESP_LOGI(TAG, "I2S format: %lu Hz / %u-bit (%u-bit slots)",
              (unsigned long)rate, bits, width);
@@ -161,8 +164,13 @@ static esp_err_t usb_uac_device_output_cb(uint8_t *buf, size_t len, void *arg)
     if (result == ESP_OK && written != len) {
         result = ESP_ERR_INVALID_SIZE;
     }
-    if (result != ESP_OK) {
-        ESP_LOGW(TAG, "PCM write: %s", esp_err_to_name(result));
+    if (result == ESP_OK && written == len && written != 0) {
+        if (!atomic_load_explicit(&muted, memory_order_relaxed)) {
+            amp_r42_frame();
+        }
+    } else {
+        amp_r42_hold();
+        ESP_LOGW(TAG, "Incomplete PCM write: %s", esp_err_to_name(result));
         return result;
     }
 
@@ -172,6 +180,9 @@ static esp_err_t usb_uac_device_output_cb(uint8_t *buf, size_t len, void *arg)
 static void usb_uac_device_set_mute_cb(uint32_t mute, void *arg)
 {
     atomic_store_explicit(&muted, mute != 0, memory_order_relaxed);
+    if (mute) {
+        amp_r42_hold();
+    }
 }
 
 static void usb_uac_device_set_volume_cb(uint32_t volume, void *arg)
@@ -185,6 +196,8 @@ void app_main(void)
     ESP_ERROR_CHECK(audio_dsp_init());
     profile_usb_restore();
     i2s_driver_init();
+    amp_r42_format(CONFIG_UAC_SAMPLE_RATE, 16);
+    amp_r42_init();
 
     // The board's USB-C data port is wired to FSLS PHY 0 (GPIO24/25).
     usb_wrap_ll_phy_select(&USB_WRAP, 0);
