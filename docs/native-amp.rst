@@ -16,7 +16,7 @@ R4.3 双 ACM8816 原生功放板
 * **贴装** 使用 :download:`BOM <../hardware/reviews/r4.3-98/R4.3-BOM.csv>`、:download:`CPL 坐标 <../hardware/reviews/r4.3-98/R4.3-CPL.csv>`、:download:`逐位号装配状态 <../hardware/reviews/r4.3-98/R4.3-references.csv>` 和 :download:`专用钢网 <../hardware/reviews/r4.3-98/Fornaxxshriker-ACM8816-R4.3-98-EVT-Stencil.zip>`。已剔除空焊位与测试点，保留 333 个锡膏图元。贴片厂须按料带核实方向和旋转角。
 * **设计资料** 包括 :download:`完整硬件包 <../hardware/reviews/r4.3-98/Fornaxxshriker-ACM8816-R4.3-98-EVT-Full.zip>`、:download:`嘉立创工程 <../hardware/reviews/r4.3-98/Fornaxxshriker-ACM8816-R4.3-98-EVT-Project.zip>`、:download:`1∶1 装配图 <../hardware/reviews/r4.3-98/assembly.svg>` 和 :download:`J9 接线图 <../hardware/reviews/r4.3-98/ESP32-harness.html>`。解压完整包后打开 ``review.html`` 可查看每个芯片引脚的网络。历史版见 :doc:`carrier-notes`。
 
-.. figure:: ../hardware/reviews/r4.3-98/preview.png
+.. figure:: ../hardware/reviews/r4.3-98/R4.3-preview.png
    :alt: R4.3 功放板顶层和底层走线
 
    元件面朝上，J9 在左。上边 J1 从左到右为 GND、+24 V，J7 为 L−、L+。下边 J8 为 R+、R−。安装孔中心距 92 × 92 mm。
@@ -44,17 +44,17 @@ U3 和 U4 继续使用 CJ74LVC8T245BHN。U3 的 A1–A3 传数字音频，A4/B4 
 
 依据 ACM8816 V1.1 和裸芯片 Demo，独立 0 号焊盘接模拟地，另外三组金属区分别接 OUTP、PGND 和 OUTN。模拟与功率回流分别就近接入同一连续地层。未装外部 NTC，12 脚就近接模拟地。每片芯片 1、13、15 脚的稳压旁路分别使用 1、1、10 µF。**C100、C101、C200、C201 的自举电容用 4.7 µF，C13、C14、C23、C24 的滤波电容用 470 nF。**
 
-.. figure:: ../hardware/reviews/r4.3-98/QFN48.png
+.. figure:: ../hardware/reviews/r4.3-98/R4.3-QFN48.png
    :alt: 芯片底部焊盘分区和六窗钢网
 
    0 号热焊盘每片开六个 1.20 × 1.08 mm 窗口，覆盖约 69.4%。地过孔位于锡膏窗口外。首件建议用 X 光检查。
 
-.. figure:: ../hardware/reviews/r4.3-98/detail.png
+.. figure:: ../hardware/reviews/r4.3-98/R4.3-detail.png
    :alt: 左声道自举和功率级局部走线
 
    自举回路改为顶层直连，U8 至 C48 的供电路径不再换层。
 
-.. figure:: ../hardware/reviews/r4.3-98/return.png
+.. figure:: ../hardware/reviews/r4.3-98/R4.3-return.png
    :alt: 左侧时钟信号与内层走线的投影核查
 
    底层 I²S 与第三层控制线的直接投影交叉已消除。仍需实测两片芯片接收端的时钟、数据、过冲与串扰。

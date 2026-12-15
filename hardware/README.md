@@ -6,7 +6,7 @@
 
 [硬件包](reviews/r4.3-98/Fornaxxshriker-ACM8816-R4.3-98-EVT-Full.zip) · [Gerber](reviews/r4.3-98/Fornaxxshriker-ACM8816-R4.3-98-EVT-Gerber.zip) · [BOM](reviews/r4.3-98/R4.3-BOM.csv) · [J9 针序](reviews/r4.3-98/R4.3-J9.csv) · [固件](reviews/r4.3-98/firmware.md) · [装配与测试](reviews/r4.3-98/)
 
-![R4.3 顶层与底层](reviews/r4.3-98/preview.png)
+![R4.3 顶层与底层](reviews/r4.3-98/R4.3-preview.png)
 
 ## R4.2 双 ACM8816 裸芯片首板
 
