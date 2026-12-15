@@ -50,7 +50,7 @@ R4.2 双 ACM8816 原生功放板
      -D ACM8816_R42_LEFT="/path/to/ACM8816_80-L_db.c" \
      -D ACM8816_R42_RIGHT="/path/to/ACM8816_82-R_db.c" build
 
-* J9 第 12、17 芯 MUTE **高有效**，第 13、18 芯 PDN_N 低有效。左右地址为 0x40、0x41。芯片 6 脚 WARN、7 脚 FAULT 均低有效。专用固件配置并回读 GPIO 角色和音频格式。通信或硬件故障锁定关断，检查原因后再复位。详见 `构建和接线说明 <https://github.com/pty819/Fornaxxshriker/blob/main/hardware/reviews/r4.2-98/firmware.md>`_。
+* J9 第 12、17 芯 MUTE **高有效**，第 13、18 芯 PDN_N 低有效。左右地址为 0x40、0x41。芯片 6 脚 WARN、7 脚 FAULT 均低有效。两颗 CN809S 监控两路 3.3 V，复位释放至少 140 ms，之后 U8 才使能电平转换和 I²C 开关；固件会轮询两片应答后再初始化。专用固件配置并回读 GPIO 角色和音频格式。通信或硬件故障锁定关断，检查原因后再复位。详见 `构建和接线说明 <https://github.com/pty819/Fornaxxshriker/blob/main/hardware/reviews/r4.2-98/firmware.md>`_。
 * 首板先检查焊接和短路。保持关断、静音，在限流条件下确认供电，确保 24 V 已稳定后再启动专用固件。AVCC 与 PVDD 共用 24 V，区别于原厂 Demo 的独立 12 V。实测启动浪涌、17 脚纹波、温升及掉电反灌。
 * 核实双地址、左右声道与故障响应，再从低电平和 8 Ω 假负载开始差分测量。喇叭两端必须浮地。测试动态切换、失真和持续输出后再验证实际扬声器与 EMI。
 

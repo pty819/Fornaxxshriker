@@ -16,6 +16,7 @@ static const gpio_num_t pdn_pins[] = {GPIO_NUM_9, GPIO_NUM_13};
 static const gpio_num_t warn_pins[] = {GPIO_NUM_10, GPIO_NUM_14};
 static const gpio_num_t fault_pins[] = {GPIO_NUM_11, GPIO_NUM_15};
 static i2c_master_dev_handle_t chips[2];
+static i2c_master_bus_handle_t bus;
 static atomic_uint last_pcm_ms;
 static atomic_uint generation;
 static atomic_uint stream_format;
@@ -91,6 +92,30 @@ static void delay_ms(void *ctx, uint32_t ms)
     vTaskDelay(pdMS_TO_TICKS(ms) + 1);
 }
 
+// CN809S holds ESP_PGOOD/AMP_PGOOD low for at least 140 ms after each 3.3 V
+// rail is valid. U8 gates U3/U4 outputs and the U5 I2C switch until both
+// release, so the chip-side PDN_N and I2C link only come up then. Poll for
+// both addresses instead of relying on a fixed delay; CN809S gives no maximum.
+enum { LINK_READY_TIMEOUT_MS = 1000, LINK_POLL_MS = 10 };
+
+static bool link_ready(void)
+{
+    return i2c_master_probe(bus, 0x40, 20) == ESP_OK &&
+           i2c_master_probe(bus, 0x41, 20) == ESP_OK;
+}
+
+static bool wait_for_link(void)
+{
+    const int64_t start = esp_timer_get_time();
+    while (esp_timer_get_time() - start < LINK_READY_TIMEOUT_MS * 1000) {
+        if (link_ready()) {
+            return true;
+        }
+        delay_ms(NULL, LINK_POLL_MS);
+    }
+    return false;
+}
+
 static void run_amplifier(void *arg)
 {
     const acm8816_io_t io = {.write = reg_write, .read = reg_read, .delay_ms = delay_ms,
@@ -99,8 +124,16 @@ static void run_amplifier(void *arg)
     for (int i = 0; i < 2; ++i) {
         ESP_ERROR_CHECK(gpio_set_level(pdn_pins[i], 1));
     }
-    delay_ms(NULL, 10);
-    acm8816_result_t status = acm8816_start_r42_muted(&pair, &io, profiles);
+    // ACM8816 V1.1 section 9.11 requires 5 ms from PDN release to I2C access.
+    // The first probe can succeed as soon as the hardware link opens, which is
+    // also when the gated PDN_N reaches the chips.
+    acm8816_result_t status = ACM8816_BUS_ERROR;
+    if (wait_for_link()) {
+        delay_ms(NULL, 10);
+        status = acm8816_start_r42_muted(&pair, &io, profiles);
+    } else {
+        ESP_LOGE(TAG, "Amplifier I2C link not ready after %d ms", LINK_READY_TIMEOUT_MS);
+    }
     unsigned seen = atomic_load(&generation);
     bool playing = false;
     int old_warn = 0;
@@ -181,7 +214,6 @@ void amp_r42_init(void)
         .i2c_port = I2C_NUM_0, .scl_io_num = GPIO_NUM_32, .sda_io_num = GPIO_NUM_33,
         .clk_source = I2C_CLK_SRC_DEFAULT, .glitch_ignore_cnt = 7,
     };
-    i2c_master_bus_handle_t bus;
     ESP_ERROR_CHECK(i2c_new_master_bus(&bus_cfg, &bus));
     for (int i = 0; i < 2; ++i) {
         const i2c_device_config_t chip = {.dev_addr_length = I2C_ADDR_BIT_LEN_7,
