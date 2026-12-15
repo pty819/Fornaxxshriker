@@ -53,5 +53,5 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     if (load_profile(args.left)[0], load_profile(args.right)[0]) != (0x40, 0x41):
-        parser.error("R4.2 requires L=0x40 and R=0x41 (7-bit)")
+        parser.error("R4.2/R4.3 require L=0x40 and R=0x41 (7-bit)")
     generate(args.left, args.right, args.output)

@@ -7,7 +7,8 @@ Fornaxxshriker 是面向正点原子 DNESP32P4M V1.0 的 USB 数字音频前端�
 | ESP-IDF 固件 | [main/](main/)、[components/](components/) |
 | Rust + Tauri 调音器 | [desktop/](desktop/) |
 | Sphinx 文档 | [构建与烧录](docs/build.rst)、[调音器使用](docs/usage.rst)、[架构](docs/architecture.rst)、[DSP 理论](docs/dsp-theory.rst)、[USB 配置协议](docs/protocol.rst)、[验证状态](docs/validation.rst) |
-| R4.2 双 ACM8816 裸芯片 | [首板资料](hardware/reviews/r4.2-98/) · [在线制板文件与 BOM](https://pty819.github.io/Fornaxxshriker/native-amp.html) · [专用固件构建](hardware/reviews/r4.2-98/firmware.md) · [470 nF 仿真](hardware/reviews/r4.2-98/simulation/) |
+| R4.3 双 ACM8816 裸芯片 | [共用控制与 GPIO 握手](hardware/reviews/r4.3-98/) · [在线制板文件与 BOM](https://pty819.github.io/Fornaxxshriker/native-amp.html) · [专用固件构建](hardware/reviews/r4.3-98/firmware.md) · [470 nF 仿真](hardware/reviews/r4.3-98/simulation/) |
+| R4.2 双 ACM8816 裸芯片 | [旧版独立控制与 I²C 探测](hardware/reviews/r4.2-98/) · [在线制板文件与 BOM](https://pty819.github.io/Fornaxxshriker/native-amp-r42.html) · [专用固件构建](hardware/reviews/r4.2-98/firmware.md) · [470 nF 仿真](hardware/reviews/r4.2-98/simulation/) |
 | 双 HA-816 模块载板 | [R3.3 IDC20 制板与采购](hardware/releases/r3.3-idc20/)、[输出级仿真](hardware/simulation/r3.3-idc20/)、[载板接线与首板](docs/carrier.rst)、[设计历程](docs/carrier-notes.rst) |
 | 离线回归 | [tests/run-host.sh](tests/run-host.sh)、[ACM8816 模拟 I²C](components/acm8816/tests/run.py) |
 

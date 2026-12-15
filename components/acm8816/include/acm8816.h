@@ -56,7 +56,7 @@ typedef struct {
 // must already be ready for I2C. A new pair may be zero initialized.
 acm8816_result_t acm8816_start_muted(acm8816_pair_t *pair, const acm8816_io_t *io,
                                     const acm8816_profile_t profiles[ACM8816_CHANNELS]);
-// R4.2 only. J9 pins 12 and 17 are active-high MUTE. Profiles must be
+// R4.2/R4.3 native chips. The selected board layer owns MUTE and PDN. Profiles must be
 // ordered left (0x40), right (0x41). No assumptions about GPIO reset values.
 acm8816_result_t acm8816_start_r42_muted(acm8816_pair_t *pair, const acm8816_io_t *io,
                                         const acm8816_profile_t profiles[ACM8816_CHANNELS]);

@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
 
-#ifdef ACM8816_R42
+#if defined(ACM8816_R42) || defined(ACM8816_R43)
 void amp_r42_init(void);
 void amp_r42_hold(void);
 void amp_r42_format(uint32_t rate, uint8_t bits);

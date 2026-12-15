@@ -1,10 +1,18 @@
 # Fornaxxshriker 功放硬件
 
+## R4.3 方案 B · 共用 MUTE 和 PDN_N
+
+**禁止混用固件。** J9 的 17、18 芯从 ESP 输出改为输入，分别读取 ESP_PGOOD 与 LINK_OE_N。GPIO8/9 控制双片，GPIO10/11/14/15 保留分声道诊断。反馈稳定 10 ms 后读取两片 DIE_ID。原 R4.2 仍使用双地址探测。两种板都需要首板验证。
+
+[硬件包](reviews/r4.3-98/Fornaxxshriker-ACM8816-R4.3-98-EVT-Full.zip) · [Gerber](reviews/r4.3-98/Fornaxxshriker-ACM8816-R4.3-98-EVT-Gerber.zip) · [BOM](reviews/r4.3-98/R4.3-BOM.csv) · [J9 针序](reviews/r4.3-98/R4.3-J9.csv) · [固件](reviews/r4.3-98/firmware.md) · [装配与测试](reviews/r4.3-98/)
+
+![R4.3 顶层与底层](reviews/r4.3-98/preview.png)
+
 ## R4.2 双 ACM8816 裸芯片首板
 
 98 × 98 mm，四层，24 V 同源供电，双 8 Ω BTL。**仅用于工程验证，尚未实板通电。** 制板只上传 Gerber ZIP。钢网已剔除空焊位和测试点，SMT 前按实物确认芯片方向与坐标。双 HA-816 模块请使用下方 R3.3 文件。
 
-[完整硬件包](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Full.zip) · [Gerber](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Gerber.zip) · [BOM](reviews/r4.2-98/R4.2-BOM.csv) · [工程与装配](reviews/r4.2-98/) · [固件构建](reviews/r4.2-98/firmware.md) · [在线图纸](https://pty819.github.io/Fornaxxshriker/native-amp.html)
+[完整硬件包](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Full.zip) · [Gerber](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Gerber.zip) · [BOM](reviews/r4.2-98/R4.2-BOM.csv) · [工程与装配](reviews/r4.2-98/) · [固件构建](reviews/r4.2-98/firmware.md) · [在线图纸](https://pty819.github.io/Fornaxxshriker/native-amp-r42.html)
 
 ![R4.2 元件面与焊接面](reviews/r4.2-98/preview.png)
 
@@ -41,5 +49,6 @@
 | R3.3 IDC20 | [方形四层板、20 针线束和单颗 470 nF 输出](releases/r3.3-idc20/) |
 | R4.0 原生版 | [175 mm 初版](reviews/r4.0-native/) → [100 mm 试排](reviews/r4.0-100/) → [98 mm 历史评审版](reviews/r4.0-98/) |
 | R4.2 EVT | [原厂封装适配、单 Buck 及高有效静音](reviews/r4.2-98/) · [仿真](reviews/r4.2-98/simulation/) |
+| R4.3 EVT | [共享 MUTE/PDN_N、GPIO 握手和 J9 反馈](reviews/r4.3-98/) |
 
 首板应使用同一版本的制板包和装配说明。供应商的 PADS 工程与寄存器配置文件从原渠道获取，仓库保留本项目绘制的工程和核对笔记。
