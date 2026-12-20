@@ -1,0 +1,4 @@
+R4.3 references 115 R5.0 footprints 118
+Original unique ref/pin pairs 408 Matched pairs 400 Removed empty pins [('L11', '3'), ('L11', '4'), ('L12', '3'), ('L12', '4'), ('L21', '3'), ('L21', '4'), ('L22', '3'), ('L22', '4')]
+Assigned pin pairs 385 Named nets 61
+Unique pin network check passed. Geometry, pin functions, ratings, footprints and schematic parity are not certified.
