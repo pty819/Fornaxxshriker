@@ -1,0 +1,16 @@
+Footprints identical to A1 except TP7 position: 118
+Assigned logical pins / named nets: 385 61
+Matched SW segments: 48
+Segments / vias / zones: 742 222 5
+ESP_BCLK   total planar copper   7.22 mm, vias 0, nearest GND hole (mm) -
+ESP_LRCK   total planar copper   6.89 mm, vias 1, nearest GND hole (mm) 0.89
+ESP_SDIN   total planar copper   9.83 mm, vias 1, nearest GND hole (mm) 0.89
+BCLK_DRV   total planar copper   3.91 mm, vias 0, nearest GND hole (mm) -
+LRCK_DRV   total planar copper   3.67 mm, vias 0, nearest GND hole (mm) -
+SDIN_DRV   total planar copper   4.16 mm, vias 0, nearest GND hole (mm) -
+BCLK       total planar copper  31.99 mm, vias 2, nearest GND hole (mm) 1.27, 2.21
+LRCK       total planar copper  31.83 mm, vias 2, nearest GND hole (mm) 1.27, 1.57
+SDIN       total planar copper  34.39 mm, vias 2, nearest GND hole (mm) 1.61, 2.27
+Placement and pad table delta verified.
+KiCad DRC passed as saved
+KiCad DRC passed after zone refill
