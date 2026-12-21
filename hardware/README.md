@@ -1,54 +1,38 @@
 # Fornaxxshriker 功放硬件
 
-## R4.3 方案 B · 共用 MUTE 和 PDN_N
+**当前工程样板为 [R5.0 A5](reviews/r5.0-a5/)**，双 ACM8816，60 × 56 mm，六层，24 V 直流输入。四颗输出电感使用汇磁 **EPC0650-100M-TK**（10 µH，丝印 100）。A4 的电感焊盘和钢网不同，请按板上版本配套使用。
 
-**禁止混用固件。** J9 的 17、18 芯从 ESP 输出改为输入，分别读取 ESP_PGOOD 与 LINK_OE_N。GPIO8/9 控制双片，GPIO10/11/14/15 保留分声道诊断。反馈稳定 10 ms 后读取两片 DIE_ID。原 R4.2 仍使用双地址探测。两种板都需要首板验证。
+## R5.0 A5 常用文件
 
-[硬件包](reviews/r4.3-98/Fornaxxshriker-ACM8816-R4.3-98-EVT-Full.zip) · [Gerber](reviews/r4.3-98/Fornaxxshriker-ACM8816-R4.3-98-EVT-Gerber.zip) · [BOM](reviews/r4.3-98/R4.3-BOM.csv) · [J9 针序](reviews/r4.3-98/R4.3-J9.csv) · [固件](reviews/r4.3-98/firmware.md) · [装配与测试](reviews/r4.3-98/)
-
-![R4.3 顶层与底层](reviews/r4.3-98/R4.3-preview.png)
-
-## R4.2 双 ACM8816 裸芯片首板
-
-98 × 98 mm，四层，24 V 同源供电，双 8 Ω BTL。**仅用于工程验证，尚未实板通电。** 制板只上传 Gerber ZIP。钢网已剔除空焊位和测试点，SMT 前按实物确认芯片方向与坐标。双 HA-816 模块请使用下方 R3.3 文件。
-
-[完整硬件包](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Full.zip) · [Gerber](reviews/r4.2-98/Fornaxxshriker-ACM8816-R4.2-98-EVT-Gerber.zip) · [BOM](reviews/r4.2-98/R4.2-BOM.csv) · [工程与装配](reviews/r4.2-98/) · [固件构建](reviews/r4.2-98/firmware.md)
-
-![R4.2 元件面与焊接面](reviews/r4.2-98/preview.png)
-
-## R3.3 双 HA-816 模块载板
-
-**R3.3 IDC20 试装版**使用 175 × 175 mm 四层板、24 V 输入和双 8 Ω BTL 输出。J9 为 20 针防呆座，P4M 由 USB 供电。实装 86 件，合并为 26 种采购规格，线束另配。首板电气验证待完成。
-
-| 文件 | 用途 |
+| 要做的事 | 打开文件 |
 | --- | --- |
-| [制板与采购整包](releases/r3.3-idc20/Fornaxxshriker-ACM8816-R3.3-IDC20-Board-and-Purchase.zip) · [装配说明](releases/r3.3-idc20/) | 下载后解压，内含工程、Gerber、清单及接线图 |
-| [Gerber ZIP](releases/r3.3-idc20/Fornaxxshriker-ACM8816-R3.3-IDC20-Gerber.zip) · [嘉立创工程](reviews/r3.3-idc20/Fornaxxshriker-ACM8816-R3.3-IDC20/) | 裸板制板数据和可编辑源文件 |
-| [合并采购表](reviews/r3.3-idc20/R3.3-IDC20-BOM.csv) · [逐位号表](releases/r3.3-idc20/Fornaxxshriker-ACM8816-R3.3-IDC20-References.csv) | 26 行采购明细、107 个位号的装配状态 |
-| [J9 线束图](reviews/r3.3-idc20/ESP32-harness.html) | 20 针线束定义 |
-| [输出级仿真](simulation/r3.3-idc20/) | PCB 走线提取、8 Ω 频响及阻尼功耗 |
+| 采购、核对空焊位 | [单板 BOM](reviews/r5.0-a5/R50-A5-BOM.csv) · [逐位状态](reviews/r5.0-a5/R50-A5-parts.csv) |
+| 打裸板 | [六层 Gerber 和钻孔 ZIP](reviews/r5.0-a5/R50-A5-PCB.zip) |
+| 手工装配 | [正面钢网](reviews/r5.0-a5/R50-A5-Hand-Stencil.zip) · [双面位号图](reviews/r5.0-a5/R50-A5-assembly.png) · [1∶1 校样](reviews/r5.0-a5/R50-A5-proof.pdf) |
+| 双面回流 | [双面钢网](reviews/r5.0-a5/R50-A5-SMT-Stencils.zip)，含三颗电解，先确认实料耐回流条件 |
+| 编辑 PCB | [KiCad 板文件](reviews/r5.0-a5/R50-A5.kicad_pcb) · [项目规则](reviews/r5.0-a5/R50-A5.kicad_pro) |
+| 接 ESP32-P4M | [J9 逐芯表](reviews/r4.3-98/R4.3-J9.csv) · [GPIO 握手](reviews/r4.3-98/firmware.md) · [接线与上电](reviews/r5.0-a4/README.md#接线和首次调试) |
+| 查验证结果 | [DRC](reviews/r5.0-a5/DRC.txt) · [网络和焊盘检查](reviews/r5.0-a5/audit.txt) · [文件校验值](reviews/r5.0-a5/SHA256SUMS.txt) |
 
-![R3.3 IDC20 顶层与底层](reviews/r3.3-idc20/overview.png)
+手焊版先回流正面 45 件，背面 41 件用烙铁焊，再装 3 颗电解和 5 个插件。[A5 说明](reviews/r5.0-a5/README.md) 记录了检查范围及尚未完成的实物验证。
 
-## 版本记录
+![R5.0 A5 双面装配图](reviews/r5.0-a5/R50-A5-assembly.png)
 
-| 版本 | 记录 |
-| --- | --- |
-| R0 | [参考板网络、模块针脚和原理图草案](acm8816-carrier-r0.md) |
-| R1 | [第一版四层载板及 BOM](acm8816-carrier-r1.md) |
-| R2–R2.3 | [国产稳压模块、走线和装配布局迭代](acm8816-carrier-r2.md) |
-| R2.4 | [完整 Demo 输出、MKP、供电和控制补全](acm8816-carrier-r2.4.md) |
-| R2.5 | [双 Buck、USB 独立供电和掉电接口保护](acm8816-carrier-r2.5.md) |
-| R2.6 | [输出区收紧、U3 阻尼和 24 V 入口保护](acm8816-carrier-r2.6.md) |
-| R2.7 | [左侧线束、器件位置和铜箔间距](acm8816-carrier-r2.7.md) · [222 × 112 mm 历史制板包](releases/r2.7/) · [电源与 LC 仿真](simulation/r2.7/README.md) |
-| R2.8 | [Placement V2、222 × 130 mm 与四层布线](acm8816-carrier-r2.8.md) |
-| R2.9 | [国产化工程和装配选型](acm8816-carrier-r2.9.md) · [历史制板包](releases/r2.9/) · [输出 LC 仿真](simulation/r2.9/README.md) |
-| R3.0 | [国产输出 LC、I²C 开关和 24 V 入口精简](acm8816-carrier-r3.0-sourcing.md) · [历史制板包](releases/r3.0/) |
-| R3.1 | [元件间距改版与制板包](releases/r3.1/) |
-| R3.2 | [222 × 130 mm 首板、四组线束接口及原采购资料](releases/r3.2/) |
-| R3.3 IDC20 | [方形四层板、20 针线束和单颗 470 nF 输出](releases/r3.3-idc20/) |
-| R4.0 原生版 | [175 mm 初版](reviews/r4.0-native/) → [100 mm 试排](reviews/r4.0-100/) → [98 mm 历史评审版](reviews/r4.0-98/) |
-| R4.2 EVT | [原厂封装适配、单 Buck 及高有效静音](reviews/r4.2-98/) · [仿真](reviews/r4.2-98/simulation/) |
-| R4.3 EVT | [共享 MUTE/PDN_N、GPIO 握手和 J9 反馈](reviews/r4.3-98/) |
+## 按手上的板子找资料
 
-首板应使用同一版本的制板包和装配说明。供应商的 PADS 工程与寄存器配置文件从原渠道获取，仓库保留本项目绘制的工程和核对笔记。
+| 板型 | 识别方法 | 入口 |
+| --- | --- | --- |
+| R5.0 A4 | 60 × 56 mm，Coilcraft XAL7050 | [工程与钢网](reviews/r5.0-a4/) · [BOM](reviews/r5.0-a4/R50-A4-BOM.csv) |
+| R4.3 | 98 × 98 mm，共用静音和关断 | [嘉立创工程与制板](reviews/r4.3-98/) · [BOM](reviews/r4.3-98/R4.3-BOM.csv) · [固件](reviews/r4.3-98/firmware.md) |
+| R4.2 | 98 × 98 mm，分声道控制 | [工程与制板](reviews/r4.2-98/) · [专用固件](reviews/r4.2-98/firmware.md) |
+| R3.3 IDC20 | 175 × 175 mm，双 HA-816 模块 | [制板、采购与接线](reviews/r3.3-idc20/) · [J9 线束图](reviews/r3.3-idc20/ESP32-harness.html) |
+
+**R4.2 与 R4.3 的固件不能混用。** R4.3 和 R5.0 A5 上的 J9 第 17、18 脚由功放板驱动，ESP 的 GPIO12、13 应配置为输入。
+
+## 仿真和版本记录
+
+- [R5.0 缩板、供电阻抗和 I²S 时序对比](reviews/r5.0-a3/) 使用 A2、A3 模型，未实测 A5。
+- [R4.3 供电网络扫描](reviews/r4.3-98/pdn/) · [R4.3 输出级](reviews/r4.3-98/simulation/) · [R3.3 模块载板输出级](reviews/r3.3-idc20/simulation/)
+- [在用板型和 R5.0 演进记录](reviews/) · [早期工程、制板包与仿真归档](archive/)
+
+新增硬件版本时，在 `reviews/` 下为整版建一个目录，工程、物料、制板包、装配图和复跑说明放在一起。更新本页入口，并保留被后续版本引用的基线目录。
