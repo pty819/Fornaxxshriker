@@ -1,0 +1,21 @@
+Footprints / assigned logical pins / named nets: 118 385 61
+SW and I2S preserved after translation. SW segments: 48
+Segments / vias / zones: 743 222 5
+Both coordinate tables verified against A2 + movement list.
+H2 center/origin (56.5, 3.1) to edge (envelope) 0.2
+H1 center/origin (3.5, 3.1) to edge (envelope) 0.2
+J7 center/origin (54.55, 11.72) to edge (envelope) 0.45
+C14 center/origin (50.85, 18.86) to edge (envelope) 6.875
+C15 center/origin (50.7, 2.45) to edge (envelope) 0.975
+TP8 center/origin (23.0, 5.65) to edge (envelope) 4.75
+R17 center/origin (48.4, 6.65) to edge (envelope) 4.75
+C53 center/origin (9.4, 2.4) to edge (envelope) 1.0
+C55 center/origin (19.8, 2.4) to edge (envelope) 1.0
+C54 center/origin (14.6, 1.95) to edge (envelope) 0.55
+Envelope gap H2 J7 0.32
+Envelope gap H2 C13 0.475
+Envelope gap J7 C14 0.265
+Envelope gap C14 J1 0.265
+Envelope gap C14 L12 0.425
+KiCad DRC passed as saved
+KiCad DRC passed after refill
