@@ -1,33 +1,37 @@
 # Fornaxxshriker 功放硬件
 
-**当前工程样板为 [R5.0 A5](reviews/r5.0-a5/)**，双 ACM8816，60 × 56 mm，六层，24 V 直流输入。四颗输出电感使用汇磁 **EPC0650-100M-TK**（10 µH，丝印 100）。A4 的电感焊盘和钢网不同，请按板上版本配套使用。
+**当前工程定稿为 [R5.1](reviews/r5.1/)**，双 ACM8816，60 × 56 mm，六层，24 V 直流输入。四颗输出电感使用汇磁 **EPC0650-100M-TK**（10 µH，丝印 100）。A4 的电感焊盘和钢网不同，请按板上版本配套使用。
 
-## R5.0 A5 常用文件
+独立原理图 ERC 和 400 个逻辑引脚的交叉检查已通过。尚未通电。U6/U7 按如韵 C246435 采购，核对脚序。
+
+## R5.1 常用文件
 
 | 要做的事 | 打开文件 |
 | --- | --- |
-| 采购、核对空焊位 | [单板 BOM](reviews/r5.0-a5/R50-A5-BOM.csv) · [逐位状态](reviews/r5.0-a5/R50-A5-parts.csv) |
-| 打裸板 | [六层 Gerber 和钻孔 ZIP](reviews/r5.0-a5/R50-A5-PCB.zip) |
-| 手工装配 | [正面钢网](reviews/r5.0-a5/R50-A5-Hand-Stencil.zip) · [双面位号图](reviews/r5.0-a5/R50-A5-assembly.png) · [1∶1 校样](reviews/r5.0-a5/R50-A5-proof.pdf) |
-| 双面回流 | [双面钢网](reviews/r5.0-a5/R50-A5-SMT-Stencils.zip)，含三颗电解，先确认实料耐回流条件 |
-| 编辑 PCB | [KiCad 板文件](reviews/r5.0-a5/R50-A5.kicad_pcb) · [项目规则](reviews/r5.0-a5/R50-A5.kicad_pro) |
-| 接 ESP32-P4M | [J9 逐芯表](reviews/r4.3-98/R4.3-J9.csv) · [GPIO 握手](reviews/r4.3-98/firmware.md) · [接线与上电](reviews/r5.0-a4/README.md#接线和首次调试) |
-| 查验证结果 | [DRC](reviews/r5.0-a5/DRC.txt) · [网络和焊盘检查](reviews/r5.0-a5/audit.txt) · [文件校验值](reviews/r5.0-a5/SHA256SUMS.txt) |
+| 查电路 | [原理图 PDF](reviews/r5.1/schematic/R51.pdf) · [KiCad 工程包](reviews/r5.1/R51-KiCad.zip) · [ERC](reviews/r5.1/schematic/erc.txt) · [逐脚表](reviews/r5.1/schematic/pins.csv) · [首板记录](reviews/r5.1/bench.csv) |
+| 采购、核对空焊位 | [单板 BOM](reviews/r5.1/R51-BOM.csv) · [逐位状态](reviews/r5.1/R51-parts.csv) |
+| 打裸板 | [六层 Gerber 和钻孔 ZIP](reviews/r5.1/R51-PCB.zip) |
+| 手工装配 | [正面钢网](reviews/r5.1/R51-Hand-Stencil.zip) · [双面位号图](reviews/r5.1/R51-assembly.png) · [1∶1 校样](reviews/r5.1/R51-proof.pdf) |
+| 双面回流 | [双面钢网](reviews/r5.1/R51-SMT-Stencils.zip)，含三颗电解，先确认实料耐回流条件 |
+| 编辑 PCB | [KiCad 板文件](reviews/r5.1/R51.kicad_pcb) · [项目规则](reviews/r5.1/R51.kicad_pro) |
+| 接 ESP32-P4M | [J9 逐芯表](reviews/r4.3-98/R4.3-J9.csv) · [GPIO 握手](reviews/r4.3-98/firmware.md) · [接线与上电](reviews/r5.1/README.md#首件装配与上电) |
+| 查验证结果 | [DRC](reviews/r5.1/DRC.txt) · [网络和焊盘检查](reviews/r5.1/audit.txt) · [文件校验值](reviews/r5.1/SHA256SUMS.txt) |
 
-手焊版先回流正面 45 件，背面 41 件用烙铁焊，再装 3 颗电解和 5 个插件。[A5 说明](reviews/r5.0-a5/README.md) 记录了检查范围及尚未完成的实物验证。
+手焊版先回流正面 45 件，背面 41 件用烙铁焊，再装 3 颗电解和 5 个插件。[R5.1 说明](reviews/r5.1/README.md) 记录了检查范围及尚未完成的实物验证。
 
-![R5.0 A5 双面装配图](reviews/r5.0-a5/R50-A5-assembly.png)
+![R5.1 双面装配图](reviews/r5.1/R51-assembly.png)
 
 ## 按手上的板子找资料
 
 | 板型 | 识别方法 | 入口 |
 | --- | --- | --- |
+| R5.0 A5 | 60 × 56 mm，汇磁版，R5.1 的布线基线 | [制板与采购](reviews/r5.0-a5/) |
 | R5.0 A4 | 60 × 56 mm，Coilcraft XAL7050 | [工程与钢网](reviews/r5.0-a4/) · [BOM](reviews/r5.0-a4/R50-A4-BOM.csv) |
 | R4.3 | 98 × 98 mm，共用静音和关断 | [嘉立创工程与制板](reviews/r4.3-98/) · [BOM](reviews/r4.3-98/R4.3-BOM.csv) · [固件](reviews/r4.3-98/firmware.md) |
 | R4.2 | 98 × 98 mm，分声道控制 | [工程与制板](reviews/r4.2-98/) · [专用固件](reviews/r4.2-98/firmware.md) |
 | R3.3 IDC20 | 175 × 175 mm，双 HA-816 模块 | [制板、采购与接线](reviews/r3.3-idc20/) · [J9 线束图](reviews/r3.3-idc20/ESP32-harness.html) |
 
-**R4.2 与 R4.3 的固件不能混用。** R4.3 和 R5.0 A5 上的 J9 第 17、18 脚由功放板驱动，ESP 的 GPIO12、13 应配置为输入。
+**R4.2 与 R4.3 的固件不能混用。** R4.3、R5.0 A5 和 R5.1 上的 J9 第 17、18 脚由功放板驱动，ESP 的 GPIO12、13 应配置为输入。
 
 ## 仿真和版本记录
 
