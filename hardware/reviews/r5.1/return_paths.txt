@@ -1,0 +1,9 @@
+R51   GND via OD 0.60 / drill 0.30 mm   grid 0.05 mm   clearance 0.20 mm
+Search within 1.20 mm of each signal via. Pad bounding boxes include paste.
+Net   X_mm Y_mm   nearest_GND_mm   screened_sites
+BCLK 21.5 18.8   2.209     0
+BCLK 24.2 10.1   1.273     0
+LRCK 22.4 16.4   1.273     0
+LRCK 22.9 10.9   1.565     0
+SDIN 22.1 13.4   2.267     0
+SDIN 22.2 11.5   1.612     0

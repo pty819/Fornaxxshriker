@@ -1,0 +1,23 @@
+{
+  "meta": {"filename":"R51.kicad_pro","version":1},
+  "board": {
+    "design_settings": {
+      "meta": {"version": 2},
+      "rules": {
+        "min_clearance": 0.2,
+        "min_copper_edge_clearance": 0.5,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_silk_clearance": 0.15,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.15,
+        "min_track_width": 0.20,
+        "min_via_annular_width": 0.13,
+        "min_via_diameter": 0.55,
+        "min_through_hole_diameter": 0.30,
+        "solder_mask_to_copper_clearance": 0.09
+      }
+    }
+  },
+  "net_settings": {"meta":{"version":3},"classes":[{"name":"Default","clearance":0.20,"track_width":0.20,"via_diameter":0.60,"via_drill":0.30}]}
+}

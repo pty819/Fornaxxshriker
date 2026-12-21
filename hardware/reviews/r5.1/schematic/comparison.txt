@@ -1,0 +1,9 @@
+KiCad XML vs R5.1 PCB vs A5 PCB vs R4.3 EasyEDA schematic: 0 differences.
+408 old contacts minus eight unused inductor lands = 400 logical pins.
+416 numbered copper pads, 385 wired pins on 61 named nets, 15 isolated NC pins.
+115 electrical references with matching board footprint IDs, 3 mechanical holes.
+94 fitted, 13 DNP, 7 test points, 1 chassis. All fitted references unique.
+Both channels, pins 0-48, 0x40 / 0x41 strap values checked separately by board audit.
+No bench measurements. No factory CAM sign-off.
+PASS  Inject U1.15 to PVDD_24V: ERC flags pin conflict.
+PASS  Swap U1.2 and U1.3: clean ERC, pin comparison rejects both changes.
