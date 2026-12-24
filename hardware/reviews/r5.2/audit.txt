@@ -1,0 +1,37 @@
+R4.3 extracted pad nets: all 400 retained pins agree, only 8 unused inductor lands removed.
+U1: 49 pins incl. pad 0, three VREG paths, bootstraps, BTL clamp/LC/RC polarity, ADR OK. Six GND vias flanking EP. Pin 15 to C104.1 centres 1.4102 mm.
+U2: 49 pins incl. pad 0, three VREG paths, bootstraps, BTL clamp/LC/RC polarity, ADR OK. Six GND vias flanking EP. Pin 15 to C204.1 centres 1.4102 mm.
+J1 power path, electrolytic polarity, PS2 and J9 pin order OK. Separate schematic ERC and pin comparison in schematic/
+R52: 118 references, 385 assigned logical pins, 61 nets. Outline unchanged. 677 segments 212 vias.
+All four 10 uH RORE EPC0650-100M-TK land patterns: 2.45 x 3.50 mm, 5.35 mm pitch. 111 fixed footprints unchanged, 7 moved.
+gtl 8 aligned EPC0650 apertures checked 2.45 3.5
+gts 8 aligned EPC0650 apertures checked 2.45 3.5
+gtp 8 aligned EPC0650 apertures checked 2.25 3.3
+PTH 242 matched drill hits [(0.3, 200), (0.35, 12), (1.02, 20), (1.05, 3), (1.3, 6), (3.2, 1)]
+NPTH 3 matched drill hits [(2.7, 3)]
+F mask dam, silk to mask, paste web (mm), paste outside mask (mm2) 0.25 (0.2872950000000003, 'C103', 25.07, 21.07) (0.19500000000000028, 'U1', 'U1') 0.0
+  paste: 232 flashes for 48 fitted SMDs. DNP/TP: zero.
+  U1 0 6 apertures, paste coverage 63.64%
+  U1 19 4 apertures, paste coverage 68.65%
+  U1 30 3 apertures, paste coverage 68.68%
+  U1 42 4 apertures, paste coverage 68.64%
+  U2 0 6 apertures, paste coverage 63.64%
+  U2 19 4 apertures, paste coverage 68.65%
+  U2 30 3 apertures, paste coverage 68.68%
+  U2 42 4 apertures, paste coverage 68.64%
+  via drill edge to opening 0.095 mm
+B mask dam, silk to mask, paste web (mm), paste outside mask (mm2) 0.22 (0.15833299999999895, 'C25', 57.45, 30.86) (0.21999999999999886, 'U8', 'U8') 0.0
+  paste: 146 flashes for 41 fitted SMDs. DNP/TP: zero.
+  via drill edge to opening 0.125 mm
+  L1: 798 copper primitives, 205 conductive regions after drilling
+  L2: 243 copper primitives, 126 conductive regions after drilling
+  L3: 243 copper primitives, 210 conductive regions after drilling
+  L4: 244 copper primitives, 221 conductive regions after drilling
+  L5: 243 copper primitives, 126 conductive regions after drilling
+  L6: 749 copper primitives, 237 conductive regions after drilling
+X2 physical geometry: 61 named nets + 15 isolated NC pins. No open or cross-net component.
+PCB 13 files. Archive readback OK
+SMT-Stencils 3 files. Archive readback OK
+Hand-Stencil 2 files. Archive readback OK
+Hand stencil: 45 devices, 220 apertures. C1/C17/C27 excluded. B.Paste excluded.
+89 SMD pin-1 anchors and 419 pad/hole centres match the PCB.

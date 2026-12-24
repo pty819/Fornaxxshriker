@@ -7,7 +7,7 @@ Fornaxxshriker 是面向正点原子 DNESP32P4M V1.0 的 USB 数字音频前端�
 | ESP-IDF 固件 | [main/](main/)、[components/](components/) |
 | Rust + Tauri 调音器 | [desktop/](desktop/) |
 | Sphinx 文档 | [构建与烧录](docs/build.rst)、[调音器使用](docs/usage.rst)、[架构](docs/architecture.rst)、[DSP 理论](docs/dsp-theory.rst)、[USB 配置协议](docs/protocol.rst)、[验证状态](docs/validation.rst) |
-| **R5.1 双 ACM8816** | [硬件导航](hardware/) · [KiCad 工程](hardware/reviews/r5.1/R51-KiCad.zip) · [原理图](hardware/reviews/r5.1/schematic/R51.pdf) · [BOM](hardware/reviews/r5.1/R51-BOM.csv) · [制板与验收指南](https://pty819.github.io/Fornaxxshriker/amp-r51.html) · [R5.0 A5](hardware/reviews/r5.0-a5/) |
+| **R5.2 双 ACM8816** | [硬件导航](hardware/) · [KiCad 工程](hardware/reviews/r5.2/R52-KiCad.zip) · [原理图](hardware/reviews/r5.2/schematic/R52.pdf) · [BOM](hardware/reviews/r5.2/R52-BOM.csv) · [制板与验收指南](https://pty819.github.io/Fornaxxshriker/amp-r52.html) · [供电与局部电磁仿真](hardware/reviews/r5.2/sim/) · [R5.1](hardware/reviews/r5.1/) |
 | R4.3 双 ACM8816 裸芯片 | [共用控制与 GPIO 握手](hardware/reviews/r4.3-98/) · [在线制板文件与 BOM](https://pty819.github.io/Fornaxxshriker/native-amp.html) · [专用固件构建](hardware/reviews/r4.3-98/firmware.md) · [470 nF 仿真](hardware/reviews/r4.3-98/simulation/) |
 | R4.2 双 ACM8816 裸芯片 | [旧版独立控制与 I²C 探测](hardware/reviews/r4.2-98/) · [专用固件构建](hardware/reviews/r4.2-98/firmware.md) · [470 nF 仿真](hardware/reviews/r4.2-98/simulation/) |
 | 双 HA-816 模块载板 | [R3.3 IDC20 制板与采购](hardware/reviews/r3.3-idc20/)、[输出级仿真](hardware/reviews/r3.3-idc20/simulation/) |
