@@ -2,6 +2,12 @@
 
 [返回硬件首页](../) · [历史工程](../archive/)
 
+## R5.2 供电与回流改版
+
+[制板与装配](r5.2/) · [原理图 PDF](r5.2/schematic/R52.pdf) · [单板 BOM](r5.2/R52-BOM.csv) · [仿真和复跑](r5.2/sim/) · [首板记录](r5.2/bench.csv)
+
+保留电路和 BOM，移位 7 件，缩短控制走线，加宽四组 PVDD 并补一处回流地孔。首板待测。
+
 ## R5.1 工程定稿
 
 [制板与装配](r5.1/) · [原理图 PDF](r5.1/schematic/R51.pdf) · [单板 BOM](r5.1/R51-BOM.csv) · [逐脚检查](r5.1/schematic/pins.csv) · [首板记录](r5.1/bench.csv)

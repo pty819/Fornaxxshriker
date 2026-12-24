@@ -1,0 +1,3 @@
+/prod/
+*.kicad_prl
+__pycache__/
