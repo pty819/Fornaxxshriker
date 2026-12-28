@@ -132,15 +132,16 @@ static esp_err_t reset_playback_format(uint32_t rate, uint8_t bits, void *arg)
 static esp_err_t usb_uac_device_output_cb(uint8_t *buf, size_t len, void *arg)
 {
     const size_t sample_bytes = playback_bits == 16 ? 2 : 4;
-    if (len % (2 * sample_bytes) != 0) {
+    if (len % (2 * sample_bytes) != 0 || len > DSP_BLOCK_FRAMES * 2 * sample_bytes) {
         return ESP_ERR_INVALID_SIZE;
     }
 
-    audio_dsp_process(buf, len / (2 * sample_bytes), playback_bits);
-
     const int gain = atomic_load_explicit(&gain_q30, memory_order_relaxed);
-    const bool mute = atomic_load_explicit(&muted, memory_order_relaxed);
-    pcm_apply_gain(buf, len, playback_bits, mute ? 0 : gain);
+    audio_dsp_process(buf, len / (2 * sample_bytes), playback_bits, gain);
+    // Gate the final PCM as well so filter tails cannot leak through silence.
+    if (gain == 0 || atomic_load_explicit(&muted, memory_order_relaxed)) {
+        memset(buf, 0, len);
+    }
 
     size_t written;
     esp_err_t result = i2s_channel_write(tx, buf, len, &written, 20);

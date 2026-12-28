@@ -27,7 +27,7 @@ flags = ["-Wall", "-Wextra", "-Werror"]
 with tempfile.TemporaryDirectory(prefix="fornaxxshriker-tests-") as temporary:
     here = Path(temporary)
     volume = str(here / "volume")
-    subprocess.run(common + flags + ["-Imain", "tests/host/volume.c", "-lm", "-o", volume], check=True)
+    subprocess.run(common + flags + ["tests/host/volume.c", "-lm", "-o", volume], check=True)
     subprocess.run([volume], check=True)
     biquad, protocol, cjson = [str(here / name) for name in ("dsp", "protocol", "cJSON.o")]
     subprocess.run(common + flags + [
