@@ -26,6 +26,9 @@ common = compiler + ["-std=c11", "-Itests/host/include", "-Icomponents/audio_dsp
 flags = ["-Wall", "-Wextra", "-Werror"]
 with tempfile.TemporaryDirectory(prefix="fornaxxshriker-tests-") as temporary:
     here = Path(temporary)
+    volume = str(here / "volume")
+    subprocess.run(common + flags + ["tests/host/volume.c", "-lm", "-o", volume], check=True)
+    subprocess.run([volume], check=True)
     biquad, protocol, cjson = [str(here / name) for name in ("dsp", "protocol", "cJSON.o")]
     subprocess.run(common + flags + [
         "components/audio_dsp/audio_dsp.c", "components/audio_dsp/iir_design.c", dsp, "tests/host/dsp.c", "-lm", "-o", biquad,

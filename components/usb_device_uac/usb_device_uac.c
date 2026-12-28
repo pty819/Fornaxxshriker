@@ -314,12 +314,11 @@ static bool tud_audio_feature_unit_set_request(uint8_t rhport, audio_control_req
         return true;
     } else if (request->bControlSelector == AUDIO_FU_CTRL_VOLUME) {
         TU_VERIFY(request->wLength == sizeof(audio_control_cur_2_t));
-        s_uac_device->volume[request->bChannelNumber] = ((audio_control_cur_2_t const *)buf)->bCur;
-        int volume_db = s_uac_device->volume[request->bChannelNumber] / 256; // Convert to dB
-        int volume = (volume_db + 50) * 2; // Map to range 0 to 100
-        TU_LOG1("Set speaker channel %d volume: %d dB (%d)\r\n", request->bChannelNumber, volume_db, volume);
+        const int16_t db256 = (int16_t)tu_le16toh(((audio_control_cur_2_t const *)buf)->bCur);
+        s_uac_device->volume[request->bChannelNumber] = db256;
+        TU_LOG1("Set speaker channel %d volume: %d/256 dB\r\n", request->bChannelNumber, db256);
         if (s_uac_device->user_cfg.set_volume_cb) {
-            s_uac_device->user_cfg.set_volume_cb(volume, s_uac_device->user_cfg.cb_ctx);
+            s_uac_device->user_cfg.set_volume_cb(db256, s_uac_device->user_cfg.cb_ctx);
         }
         return true;
     } else {

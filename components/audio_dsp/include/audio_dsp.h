@@ -33,7 +33,8 @@ esp_err_t audio_dsp_init(void);
 bool audio_dsp_prepare(const dsp_profile_t *profile, uint32_t revision);
 // The following two functions are called only by the playback task.
 void audio_dsp_set_rate(uint32_t sample_rate);
-void audio_dsp_process(uint8_t *pcm, size_t frames, uint8_t bits);
+// Master gain is applied before EQ and compression, including during profile fades.
+void audio_dsp_process(uint8_t *pcm, size_t frames, uint8_t bits, int32_t gain_q30);
 uint32_t audio_dsp_active_revision(void);
 uint32_t audio_dsp_sample_rate(void);
 uint32_t audio_dsp_required_rate(void);

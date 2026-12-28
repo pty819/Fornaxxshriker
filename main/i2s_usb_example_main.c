@@ -11,6 +11,7 @@
 #include "audio_dsp.h"
 #include "amp_r42.h"
 #include "profile_usb.h"
+#include "pcm_volume.h"
 #include "driver/gpio.h"
 #include "driver/i2s_std.h"
 #include "esp_log.h"
@@ -30,7 +31,7 @@ static bool tx_enabled;
 static uint8_t playback_bits = 16;
 static const uint8_t silent_dma[DMA_FRAMES * (DMA_BUFFERS + 1) * 8];
 static atomic_bool muted;
-static atomic_int volume_percent = 100;
+static atomic_int gain_q30 = PCM_GAIN_UNITY;
 
 static void i2s_driver_init(void)
 {
@@ -131,32 +132,15 @@ static esp_err_t reset_playback_format(uint32_t rate, uint8_t bits, void *arg)
 static esp_err_t usb_uac_device_output_cb(uint8_t *buf, size_t len, void *arg)
 {
     const size_t sample_bytes = playback_bits == 16 ? 2 : 4;
-    if (len % (2 * sample_bytes) != 0) {
+    if (len % (2 * sample_bytes) != 0 || len > DSP_BLOCK_FRAMES * 2 * sample_bytes) {
         return ESP_ERR_INVALID_SIZE;
     }
 
-    audio_dsp_process(buf, len / (2 * sample_bytes), playback_bits);
-
-    const int gain = atomic_load_explicit(&volume_percent, memory_order_relaxed);
-    if (atomic_load_explicit(&muted, memory_order_relaxed)) {
+    const int gain = atomic_load_explicit(&gain_q30, memory_order_relaxed);
+    audio_dsp_process(buf, len / (2 * sample_bytes), playback_bits, gain);
+    // Gate the final PCM as well so filter tails cannot leak through silence.
+    if (gain == 0 || atomic_load_explicit(&muted, memory_order_relaxed)) {
         memset(buf, 0, len);
-    } else if (gain != 100 && sample_bytes == 2) {
-        for (size_t offset = 0; offset < len; offset += sizeof(int16_t)) {
-            int16_t sample;
-            memcpy(&sample, buf + offset, sizeof(sample));
-            sample = (int16_t)((int32_t)sample * gain / 100);
-            memcpy(buf + offset, &sample, sizeof(sample));
-        }
-    } else if (gain != 100) {
-        for (size_t offset = 0; offset < len; offset += sizeof(int32_t)) {
-            int32_t sample;
-            memcpy(&sample, buf + offset, sizeof(sample));
-            sample = (int32_t)((int64_t)sample * gain / 100);
-            if (playback_bits == 24) {
-                sample &= ~0xff;
-            }
-            memcpy(buf + offset, &sample, sizeof(sample));
-        }
     }
 
     size_t written;
@@ -185,9 +169,9 @@ static void usb_uac_device_set_mute_cb(uint32_t mute, void *arg)
     }
 }
 
-static void usb_uac_device_set_volume_cb(uint32_t volume, void *arg)
+static void usb_uac_device_set_volume_cb(int16_t db256, void *arg)
 {
-    atomic_store_explicit(&volume_percent, volume <= 100 ? (int)volume : 100,
+    atomic_store_explicit(&gain_q30, pcm_gain_from_db256(db256),
                           memory_order_relaxed);
 }
 

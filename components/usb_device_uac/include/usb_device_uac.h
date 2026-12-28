@@ -19,7 +19,8 @@ typedef esp_err_t (*uac_output_cb_t)(uint8_t *buf, size_t len, void *cb_ctx);
 typedef esp_err_t (*uac_input_cb_t)(uint8_t *buf, size_t len, size_t *bytes_read, void *cb_ctx);
 typedef esp_err_t (*uac_set_playback_format_cb_t)(uint32_t sample_rate, uint8_t bits, void *cb_ctx);
 typedef void (*uac_set_mute_cb_t)(uint32_t mute, void *cb_ctx);
-typedef void (*uac_set_volume_cb_t)(uint32_t volume, void *cb_ctx);
+// Signed UAC2 volume in 1/256 dB units. INT16_MIN denotes silence.
+typedef void (*uac_set_volume_cb_t)(int16_t db256, void *cb_ctx);
 
 /**
  * @brief USB UAC Device Config

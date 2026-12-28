@@ -1,4 +1,5 @@
 #include "audio_dsp.h"
+#include "pcm_volume.h"
 
 #include <math.h>
 #include <stdatomic.h>
@@ -245,7 +246,7 @@ static void put_sample(uint8_t *dst, uint8_t bits, float value)
     }
 }
 
-void audio_dsp_process(uint8_t *pcm, size_t frames, uint8_t bits)
+void audio_dsp_process(uint8_t *pcm, size_t frames, uint8_t bits, int32_t gain_q30)
 {
     if (frames == 0 || frames > DSP_BLOCK_FRAMES) {
         return;
@@ -265,15 +266,19 @@ void audio_dsp_process(uint8_t *pcm, size_t frames, uint8_t bits)
             }
         }
     }
+    const size_t bytes = bits == 16 ? 2 : 4;
     if (active.bank.bypass && !fade_left) {
+        // Preserve the integer path for bypass, including all 32 bits at unity.
+        pcm_apply_gain(pcm, frames * DSP_CHANNELS * bytes, bits, gain_q30);
         atomic_store(&gain_reduction_centidb, 0);
         return;
     }
 
-    const size_t bytes = bits == 16 ? 2 : 4;
+    // Scale once in float before either bank, without rounding back to PCM.
+    const float gain = (float)gain_q30 / PCM_GAIN_UNITY;
     for (size_t ch = 0; ch < DSP_CHANNELS; ch++) {
         for (size_t i = 0; i < frames; i++) {
-            original[i] = pcm_sample(pcm + (i * DSP_CHANNELS + ch) * bytes, bits);
+            original[i] = gain * pcm_sample(pcm + (i * DSP_CHANNELS + ch) * bytes, bits);
         }
         filter(&active, ch, frames, current_samples[ch]);
         if (fade_left) {
@@ -296,6 +301,7 @@ void audio_dsp_process(uint8_t *pcm, size_t frames, uint8_t bits)
                 const float mix = (float)(fade_frames - fade_left + i + 1) / fade_frames;
                 sample = old_samples[ch][i] + (sample - old_samples[ch][i]) * mix;
             }
+            // Future per-channel DPD belongs here, after the fade and before clipping.
             put_sample(pcm + (i * DSP_CHANNELS + ch) * bytes, bits, sample);
         }
     }
